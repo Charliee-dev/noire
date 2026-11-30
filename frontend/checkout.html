@@ -22,11 +22,16 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="checkout-header">
     <div class="container checkout-header__inner">
-      <div><a class="link" href="bag.html" data-back>Back to bag</a></div>
+      <div>
+        <a class="link checkout-back" href="bag.html" data-back>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          <span data-back-label>Back to bag</span>
+        </a>
+      </div>
       <a class="wordmark" href="index.html" aria-label="NOIRE home">NOIRE</a>
       <p class="checkout-header__secure">
         <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        Secure checkout
+        Secure<span class="checkout-header__long"> checkout</span>
       </p>
     </div>
   </header>
@@ -38,7 +43,8 @@
     </details>
 
     <div class="container">
-      <ol class="steps" style="padding-top: var(--space-6)" aria-label="Checkout progress" data-steps>
+      <p class="label muted steps-compact" data-step-compact>Step 2 of 4 · Details</p>
+      <ol class="steps" aria-label="Checkout progress" data-steps>
         <li class="is-done"><a href="bag.html">1. Bag</a></li>
         <li aria-current="step" data-step-details>2. Details</li>
         <li data-step-payment>3. Payment</li>
