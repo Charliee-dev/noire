@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — NOIRE</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="container admin-header__inner">
+      <a class="admin-brand" href="../index.html"><span class="wordmark-sm">NOIRE</span><span class="label muted">Admin</span></a>
+      <div class="admin-header__end" data-who></div>
+    </div>
+  </header>
+
+  <main class="container admin-main" id="main">
+    <div data-gate class="state" aria-live="polite"><p>Checking your access…</p></div>
+
+    <div data-app hidden>
+      <section class="stats" data-stats aria-label="Overview"></section>
+      <nav class="admin-tabs" role="tablist" aria-label="Sections">
+        <button role="tab" type="button" aria-selected="true" aria-controls="tab-orders" id="t-orders">Orders</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="tab-products" id="t-products">Products</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="tab-messages" id="t-messages">Messages</button>
+      </nav>
+      <section role="tabpanel" id="tab-orders" aria-labelledby="t-orders" data-orders></section>
+      <section role="tabpanel" id="tab-products" aria-labelledby="t-products" hidden>
+        <div data-products></div>
+        <details class="admin-card" style="margin-top:var(--space-6)">
+          <summary class="h3">Add a product</summary>
+          <form class="admin-form" novalidate data-new-product>
+            <div class="form-error" tabindex="-1" hidden data-form-error></div>
+            <div class="field-row" style="--cols:3">
+              <div class="field"><label class="field__label" for="np-name">Name</label><input class="field__input" id="np-name" name="name" required></div>
+              <div class="field"><label class="field__label" for="np-slug">Slug</label><input class="field__input" id="np-slug" name="slug" placeholder="linen-tee" required></div>
+              <div class="field"><label class="field__label" for="np-category">Category</label>
+                <select class="field__input" id="np-category" name="category"><option value="shirts">Shirts</option><option value="polos-knits">Polos &amp; Knits</option><option value="trousers">Trousers</option></select></div>
+            </div>
+            <div class="field-row" style="--cols:3">
+              <div class="field"><label class="field__label" for="np-price">Price (₹)</label><input class="field__input" id="np-price" name="price" inputmode="numeric" required></div>
+              <div class="field"><label class="field__label" for="np-sizes">Sizes</label><input class="field__input" id="np-sizes" name="sizes" value="XS, S, M, L, XL, XXL"><p class="field__help">Comma-separated.</p></div>
+              <div class="field"><label class="field__label" for="np-stock">Starting stock per size</label><input class="field__input" id="np-stock" name="stock" inputmode="numeric" value="0"></div>
+            </div>
+            <div class="field-row" style="--cols:4">
+              <div class="field"><label class="field__label" for="np-colour">Colour name</label><input class="field__input" id="np-colour" name="colourName" placeholder="Ecru" required></div>
+              <div class="field"><label class="field__label" for="np-colour-slug">Colour slug</label><input class="field__input" id="np-colour-slug" name="colourSlug" placeholder="ecru" required></div>
+              <div class="field"><label class="field__label" for="np-hex">Swatch hex</label><input class="field__input" id="np-hex" name="hex" placeholder="#EDE6D8" required></div>
+              <div class="field"><label class="field__label" for="np-image">Image path</label><input class="field__input" id="np-image" name="image" placeholder="images/products/linen-tee-ecru.webp" required></div>
+            </div>
+            <div class="field"><label class="field__label" for="np-description">Description</label><textarea class="field__input" id="np-description" name="description" style="min-height:96px"></textarea></div>
+            <div class="field-row"><div class="field"><label class="field__label" for="np-material">Material</label><input class="field__input" id="np-material" name="material"></div><div class="field"><label class="field__label" for="np-care">Care</label><input class="field__input" id="np-care" name="care"></div></div>
+            <div><button class="btn btn--primary" type="submit">Add product</button></div>
+          </form>
+        </details>
+      </section>
+      <section role="tabpanel" id="tab-messages" aria-labelledby="t-messages" data-messages hidden></section>
+    </div>
+  </main>
+</body>
+</html>

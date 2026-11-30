@@ -1,18 +1,22 @@
 const mongoose = require("mongoose");
 
-const cartSchema = new mongoose.Schema({
-  userId: String,
-
-  items: [
-    {
-      productId: String,
-      name: String,
-      price: Number,
-      image: String,
-      size: String,
-      qty: Number
-    }
-  ]
+/**
+ * A cart stores only what the customer chose. Names, prices and images
+ * are always read from the product at pricing time, never stored here.
+ */
+const cartItemSchema = new mongoose.Schema({
+  product: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },
+  colour: { type: String, required: true },
+  size: { type: String, required: true },
+  qty: { type: Number, required: true, min: 1 },
 });
+
+const cartSchema = new mongoose.Schema(
+  {
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, unique: true },
+    items: { type: [cartItemSchema], default: [] },
+  },
+  { timestamps: true }
+);
 
 module.exports = mongoose.model("Cart", cartSchema);

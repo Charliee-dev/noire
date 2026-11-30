@@ -1,109 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About NOIRE</title>
-
-  <link rel="shortcut icon"
-        href="images/icons/favicon.ico"
-        type="image/x-icon">
-
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — NOIRE</title>
+  <meta name="description" content="NOIRE makes a short range of shirts, knitwear and trousers in natural fibres, cut to last.">
+  <meta property="og:image" content="images/share.jpg">
+  <meta name="theme-color" content="#F7F5F1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="js/pages/content.js"></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
 
-<header class="account-header">
-
-  <a href="index.html">
-    <h1>NOIRE</h1>
-  </a>
-
-  <nav class="account-nav">
-    <a href="index.html">SHOP</a>
-    <a href="wishlist.html">WISHLIST</a>
-    <a href="cart.html">CART</a>
-    <a href="about.html" class="active">ABOUT</a>
-    <a href="contact.html">CONTACT</a>
-  </nav>
-
-</header>
-
-<section class="account-wrapper">
-
-  <div class="account-box">
-
-    <h2>About NOIRE</h2>
-
-    <p class="sub">
-      Modern fashion inspired by minimalism and timeless style.
-    </p>
-
-    <br>
-
-    <p>
-      NOIRE is a modern fashion brand concept built around
-      clean aesthetics, premium essentials, and effortless
-      everyday wear.
-    </p>
-
-    <br>
-
-    <p>
-      We believe fashion should be simple, timeless, and
-      accessible. Every collection is designed with a focus
-      on quality, comfort, and versatility for the modern
-      generation.
-    </p>
-
-    <br>
-
-    <p>
-      From elevated basics to statement pieces, NOIRE aims
-      to create a shopping experience that feels premium,
-      intuitive, and inspiring.
-    </p>
-
-  </div>
-
-</section>
-
-<footer class="footer">
-
-  <div class="footer-logo">
-    <h2>NOIRE</h2>
-    <p>Modern Fashion. Timeless Style.</p>
-  </div>
-
-  <div class="footer-links">
-
-    <div>
-      <h4>SHOP</h4>
-      <a href="index.html">New Arrivals</a>
-      <a href="wishlist.html">Wishlist</a>
-      <a href="cart.html">Cart</a>
+  <main id="main">
+    <div class="container about-intro">
+      <div class="about-intro__title">
+        <p class="label muted">About NOIRE</p>
+        <h1 class="display-xl">Clothes for the long run.</h1>
+      </div>
+      <p class="about-intro__text body-l">NOIRE is a small menswear label built around a short list of pieces: shirts, knitwear and trousers in natural fibres, cut generously and finished properly. We would rather make eight things well than eighty things quickly.</p>
     </div>
+    <div class="container"><div class="wide-media reveal">
+      <img src="images/editorial/about-workroom-1024.webp" srcset="images/editorial/about-workroom-640.webp 640w, images/editorial/about-workroom-1024.webp 1024w" sizes="100vw" width="1024" height="1280" loading="lazy"
+           alt="Folded linen, a roll of charcoal flannel, tailor's shears and buttons on a workroom table.">
+    </div></div>
+    <section class="section container" aria-label="Principles">
+      <ol class="principle-cols" role="list">
+        <li class="reveal"><span class="label muted">01</span><h2 class="h2">Natural fibres only</h2><p class="muted">Linen, cotton and merino wool breathe, soften with wear and do not shed microplastics in the wash.</p></li>
+        <li class="reveal"><span class="label muted">02</span><h2 class="h2">A short, steady range</h2><p class="muted">We add pieces slowly and keep the good ones in the range, so you can replace or match them next year.</p></li>
+        <li class="reveal"><span class="label muted">03</span><h2 class="h2">Fit you can predict</h2><p class="muted">Every product page lists garment measurements, and the size guide uses the same numbers.</p></li>
+      </ol>
+    </section>
+    <section class="section section--last container" aria-labelledby="cloth-title">
+      <div class="split">
+        <div class="split__media reveal"><img src="images/products/relaxed-linen-shirt-ecru.webp" width="960" height="1200" loading="lazy" alt="The Relaxed Linen Shirt in ecru."></div>
+        <div class="split__copy reveal">
+          <p class="label muted">Up close</p>
+          <h2 class="h1" id="cloth-title">The cloth comes first.</h2>
+          <p class="muted">Linen that is washed before it is cut, so it arrives soft and keeps its size. Fourteen-wale corduroy with enough body to hold its shape. Merino fine enough to wear against the skin in every season.</p>
+          <div><a class="btn btn--primary" href="shop.html">Shop the collection</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <div>
-      <h4>ACCOUNT</h4>
-      <a href="account.html">My Account</a>
-      <a href="orders.html">Orders</a>
-    </div>
-
-    <div>
-      <h4>SUPPORT</h4>
-      <a href="contact.html">Contact</a>
-      <a href="about.html">About Us</a>
-    </div>
-
-  </div>
-
-  <div class="footer-copy">
-    © 2026 NOIRE. All Rights Reserved.
-  </div>
-
-</footer>
-
+  <div id="site-footer"></div>
 </body>
 </html>

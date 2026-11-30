@@ -1,0 +1,103 @@
+/*
+ * NOIRE design tokens. Names mirror the Figma variables
+ * (Primitives → Tokens → Spacing & Radius); change values in Figma and here together.
+ */
+:root {
+  /* Primitives */
+  --ink: #151515;
+  --ink-soft: #3a3936;
+  --mute: #6e6a63;
+  --ash: #a8a39a;
+  --line: #dad5cc;
+  --stone: #eceae6;
+  --paper: #f7f5f1;
+  --white: #ffffff;
+  --oxblood: #7a2a22;
+  --olive: #4b5e3c;
+
+  /* Semantic */
+  --bg-page: var(--paper);
+  --bg-surface: var(--white);
+  --bg-subtle: var(--stone);
+  --bg-inverse: var(--ink);
+  --text-primary: var(--ink);
+  --text-secondary: var(--mute);
+  --text-inverse: var(--paper);
+  --text-inverse-secondary: var(--ash);
+  --border-default: var(--line);
+  --border-strong: var(--ink);
+  --border-inverse: var(--ink-soft);
+  --action-primary: var(--ink);
+  --action-primary-hover: var(--ink-soft);
+  --status-error: var(--oxblood);
+  --status-success: var(--olive);
+
+  /* Spacing (4 pt scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* Radius */
+  --radius-none: 0;
+  --radius-focus: 2px;
+  --radius-full: 999px;
+
+  /* Type */
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --display-xl: 400 clamp(3rem, 2.1rem + 3.6vw, 5.5rem) / 1.045 var(--font-display);
+  --display-l: 400 clamp(2.5rem, 2rem + 2vw, 4rem) / 1.07 var(--font-display);
+  --heading-1: 400 clamp(2rem, 1.65rem + 1.4vw, 2.75rem) / 1.15 var(--font-display);
+  --heading-2: 400 clamp(1.625rem, 1.45rem + 0.7vw, 2rem) / 1.2 var(--font-display);
+  --heading-3: 400 1.5rem / 1.25 var(--font-display);
+  --body-l: 400 1.0625rem / 1.65 var(--font-ui);
+  --body: 400 0.9375rem / 1.6 var(--font-ui);
+  --body-s: 400 0.8125rem / 1.54 var(--font-ui);
+  --caption: 400 0.75rem / 1.34 var(--font-ui);
+  --label: 500 0.75rem / 1.34 var(--font-ui);
+  --label-tracking: 0.08em;
+
+  /* Layout */
+  --page-max: 1440px;
+  --gutter: var(--space-5);
+  --margin: var(--space-7);
+  --header-h: 64px;
+  --announcement-h: 36px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-mid: 250ms;
+  --dur-slow: 400ms;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --margin: var(--space-6);
+    --gutter: var(--space-4);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --margin: var(--space-4);
+    --gutter: var(--space-3);
+    --header-h: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-mid: 0ms;
+    --dur-slow: 0ms;
+  }
+}

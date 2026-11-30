@@ -1,265 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOIRE | Product Details</title>
-    <link rel="shortcut icon" href="images/icons/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOIRE</title>
+  <meta name="description" content="Considered menswear in natural fibres.">
+  <meta property="og:image" content="images/share.jpg">
+  <meta name="theme-color" content="#F7F5F1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="js/pages/product.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
 
-<a href="index.html" class="logo-link">
-  <h1>NOIRE</h1>
-</a>
-
-<div class="blackicons">
-    <img src="images/icons/search.svg" id="searchBtn" alt="Search">
-    <img src="images/icons/profile.svg" id="accountBtn" alt="Profile">
-    
-    <div id="cartBtn" class="cart-icon">
-        <img src="images/icons/cart.svg" alt="Cart">
-        <span id="cart-count">0</span>
+  <main id="main">
+    <div class="container" style="padding-block: var(--space-5)">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol data-breadcrumb><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li></ol></nav>
     </div>
-</div>
-        
-<main class="product-container">
-
-    <!-- ✅ IMAGE -->
-<div class="product">
-    <img id="mainImage" src="" alt="Product Image">
-</div>
-
-
-
-    <!-- ✅ PRODUCT INFO -->
-<div class="title-product">
-
-  <div class="product-header">
-
-      <h2 id="productTitle"></h2>
-
-      <div class="hearticon" id="wishlistBtn">
-          <img src="images/icons/heart.svg" alt="Wishlist">
+    <div class="container" data-product aria-busy="true">
+      <div class="pdp">
+        <div class="gallery"><figure class="skeleton"></figure><figure class="skeleton"></figure></div>
+        <div class="purchase"><div class="skeleton-line skeleton" style="width:80%;height:40px"></div><div class="skeleton-line skeleton" style="width:30%"></div></div>
       </div>
-
-  </div>
-
-        <!-- 🔥 FIX: Added ID -->
-        <p class="product-price" id="productPrice">₹ 0</p>
-<p class="stock-status" id="productStock"></p>
-        <p class="color-category" id="colorText"></p>
-
-<div id="colorContainer" class="variant-column"></div>
-
-        <!-- SIZES -->
-        <div class="size-container">
-            <button class="size">XS</button>
-            <button class="size">S</button>
-            <button class="size">M</button>
-            <button class="size">L</button>
-            <button class="size">XL</button>
-        </div>
-
-        <p id="size-error"></p>
-        <button class="add-btn">
-ADD TO CART
-</button>
-        <div class="product-info-section">
-
-  <div class="info-block">
-    <h3>Description</h3>
-<p id="productDescription"></p>
-  </div>
-
-  <div class="info-block">
-    <h3>Product Details</h3>
-    <ul>
-      <li>100% Cotton</li>
-      <li>Relaxed Fit</li>
-      <li>Ribbed Collar</li>
-      <li>Imported</li>
-    </ul>
-  </div>
-
-  <div class="info-block">
-    <h3>Shipping & Returns</h3>
-    <ul>
-      <li>Free delivery on orders above ₹2,999</li>
-      <li>30-day returns</li>
-      <li>Secure checkout</li>
-    </ul>
-  </div>
     </div>
+    <section class="section section--last container" data-related hidden aria-labelledby="related-title">
+      <div class="section-head"><h2 class="h2" id="related-title">Pairs well with</h2></div>
+      <div class="product-grid" data-related-grid></div>
+    </section>
+  </main>
 
-
-
-
-</main>
-
-<section class="related-products">
-
-  <h2>You May Also Like</h2>
-
- <div class="related-wrapper">
-
-  <button class="related-arrow left">
-    ←
-  </button>
-
-<div id="relatedGrid" class="related-carousel">
-  <p>Loading products...</p>
-</div>
-
-  <button class="related-arrow right">
-    →
-  </button>
-
-</div>
-
-</section>
-
-
-    
-<!-- LOGIN MODAL -->
-<div class="overlay" id="overlay">
-  <div class="login-box">
-
-    <div class="login-header">
-      <h2>SIGN IN</h2>
-      <span id="closeBtn">✕</span>
+  <dialog class="dialog dialog--modal" id="size-guide" aria-labelledby="size-guide-title">
+    <div class="dialog__head">
+      <h2 class="h3" id="size-guide-title">Size guide</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close size guide">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
+    <div class="dialog__body" data-size-guide style="padding-block: var(--space-5)"></div>
+  </dialog>
 
-    <form id="loginForm" novalidate>
-
-  <p class="login-desc">
-    LOGIN WITH EMAIL & PASSWORD
-  </p>
-
-  <div class="row">
-    <input type="email" id="loginEmail" placeholder="Email">
-  </div>
-
-<div class="row">
-  <input type="password" id="loginPassword" placeholder="Password">
-</div>
-
-<p id="forgotPasswordLink" class="forgot-link">
-  Forgot Password?
-</p>
-
-<div id="resetSection" style="display:none;">
-
-  <div class="row">
-    <input
-      type="email"
-      id="resetEmail"
-      placeholder="Email">
-  </div>
-
-  <div class="row">
-    <input
-      type="password"
-      id="resetNewPassword"
-      placeholder="New Password">
-  </div>
-
-  <div class="row">
-    <input
-      type="password"
-      id="resetConfirmPassword"
-      placeholder="Confirm Password">
-  </div>
-
-  <button
-    type="button"
-    id="resetPasswordBtn"
-    class="verify-btn">
-    RESET PASSWORD
-  </button>
-
-</div>
-
-  <button type="button" id="loginBtn" class="verify-btn">
-    LOGIN
-  </button>
-  
-  <button type="button" id="signupBtn" class="verify-btn">
-  CREATE ACCOUNT
-</button>
-
-  <div class="divider">
-    <span></span>
-    <p>OR</p>
-    <span></span>
-  </div>
-
-  <button type="button" class="guest-btn" onclick="closeModal()">
-    CONTINUE AS GUEST
-  </button>
-
-</form>
-    <p class="secure">🔒 All data is kept secure</p>
-
-  </div>
-</div>
-
-<!-- SEARCH -->
-<div class="search-overlay" id="searchOverlay">
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="Search products...">
-    <div id="searchResults"></div>
-  </div>
-</div>
-
-<!-- CART SLIDE -->
-<div id="cart-slide">
-  <div class="cart-content">
-    <img id="cart-img">
-    <div>
-      <h3 id="cart-name"></h3>
-      <p id="cart-price"></p>
-      <p id="cart-size"></p>
-    </div>
-  </div>
-</div>
-
-<footer class="footer">
-
-  <div class="footer-logo">
-    <h2>NOIRE</h2>
-    <p>Modern Fashion. Timeless Style.</p>
-  </div>
-
-  <div class="footer-links">
-
-    <div>
-      <h4>SHOP</h4>
-      <a href="index.html">New Arrivals</a>
-      <a href="wishlist.html">Wishlist</a>
-      <a href="cart.html">Cart</a>
-    </div>
-
-    <div>
-      <h4>ACCOUNT</h4>
-      <a href="account.html">My Account</a>
-      <a href="orders.html">Orders</a>
-    </div>
-
-    <div>
-      <h4>SUPPORT</h4>
-      <a href="contact.html">Contact</a>
-      <a href="about.html">About Us</a>
-    </div>
-
-  </div>
-
-  <div class="footer-copy">
-    © 2026 NOIRE. All Rights Reserved.
-  </div>
-
-</footer>
-<script src="script.js"></script>
-
+  <div id="site-footer"></div>
 </body>
 </html>

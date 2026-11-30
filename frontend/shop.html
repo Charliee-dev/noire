@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop all — NOIRE</title>
+  <meta name="description" content="Linen and cotton shirts, merino and rugby polos, and pleated wool-blend trousers.">
+  <meta property="og:image" content="images/share.jpg">
+  <meta name="theme-color" content="#F7F5F1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="js/pages/shop.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container page-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol><li><a href="index.html">Home</a></li><li aria-current="page" data-crumb>Shop all</li></ol>
+      </nav>
+      <div class="page-head__title">
+        <h1 class="h1" data-title>Shop all</h1>
+        <p class="body-s muted" data-count aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="container toolbar__inner">
+        <nav class="tabs" aria-label="Categories" data-tabs></nav>
+        <div class="toolbar__actions">
+          <button class="filter-btn" type="button" data-open-filters data-count="0">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+            Filter
+          </button>
+          <label class="sr-only" for="sort">Sort products</label>
+          <select class="field__input" id="sort" data-sort>
+            <option value="recommended">Sort: Recommended</option>
+            <option value="newest">Newest</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="container results">
+      <div class="product-grid" data-grid aria-busy="true"></div>
+      <p class="results__end caption muted" data-end hidden></p>
+    </div>
+  </main>
+
+  <dialog class="dialog dialog--drawer dialog--sheet" id="filter-dialog" aria-labelledby="filter-title">
+    <form method="dialog" data-filter-form style="display:contents">
+      <div class="dialog__head">
+        <h2 class="h3" id="filter-title">Filter</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close filters">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="dialog__body" data-filter-groups></div>
+      <div class="dialog__foot dialog__foot--split">
+        <button class="btn btn--secondary" type="button" data-clear-filters>Clear all</button>
+        <button class="btn btn--primary" type="submit" data-apply-filters>Show products</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="site-footer"></div>
+</body>
+</html>

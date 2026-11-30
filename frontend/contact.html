@@ -1,110 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact NOIRE</title>
-
-  <link rel="shortcut icon"
-        href="images/icons/favicon.ico"
-        type="image/x-icon">
-
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us — NOIRE</title>
+  <meta name="description" content="Questions about an order, sizing or a return? Send NOIRE a message.">
+  <meta property="og:image" content="images/share.jpg">
+  <meta name="theme-color" content="#F7F5F1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="js/pages/contact.js"></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
 
-<header class="account-header">
-
-  <a href="index.html">
-    <h1>NOIRE</h1>
-  </a>
-
-  <nav class="account-nav">
-    <a href="index.html">SHOP</a>
-    <a href="wishlist.html">WISHLIST</a>
-    <a href="cart.html">CART</a>
-    <a href="about.html">ABOUT</a>
-    <a href="contact.html" class="active">CONTACT</a>
-  </nav>
-
-</header>
-
-<section class="account-wrapper">
-
-  <div class="account-box">
-
-    <h2>Contact NOIRE</h2>
-
-    <p class="sub">
-      We'd love to hear from you.
-      Reach out for support, collaborations,
-      or general enquiries.
-    </p>
-
-    <div class="account-details">
-
-      <div class="row">
-        <span>Email</span>
-        <span>hello@noire.com</span>
+  <main id="main">
+    <div class="container content-split content-split--contact">
+      <div class="content-split__side">
+        <h1 class="h1">Contact us</h1>
+        <p class="muted">Questions about an order, sizing or a return? Send us a message and we reply within two working days, Monday to Friday.</p>
+        <ul class="contact-topics" role="list" style="display:grid;gap:var(--space-4)">
+          <li><strong class="price">Order questions</strong><span class="body-s muted">Include your order number (for example #6F3A2C) so we can find it quickly.</span></li>
+          <li><strong class="price">Returns</strong><span class="body-s muted">Start a return within 14 days of delivery. Pieces must be unworn, with tags attached.</span></li>
+          <li><strong class="price">Sizing</strong><span class="body-s muted">Each product page lists garment measurements. We are happy to compare against a shirt you own.</span></li>
+        </ul>
       </div>
-
-      <div class="row">
-        <span>Phone</span>
-        <span>+91 98765 43210</span>
+      <div class="content-split__main">
+        <form class="contact-form" novalidate data-contact>
+          <h2 class="h3">Send a message</h2>
+          <div class="form-error" tabindex="-1" hidden data-form-error></div>
+          <div class="field-row field-row--stack">
+            <div class="field"><label class="field__label" for="c-name">Name</label><input class="field__input" id="c-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label class="field__label" for="c-email">Email</label><input class="field__input" id="c-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field"><label class="field__label" for="c-order">Order number (optional)</label><input class="field__input" id="c-order" name="orderNumber" placeholder="e.g. #6F3A2C" maxlength="12"></div>
+          <div class="field">
+            <label class="field__label" for="c-message">Message</label>
+            <textarea class="field__input" id="c-message" name="message" placeholder="Tell us how we can help." maxlength="2000" required aria-describedby="c-message-help"></textarea>
+            <p class="field__help" id="c-message-help" data-counter>0 / 2000</p>
+          </div>
+          <div><button class="btn btn--primary" type="submit">Send message</button></div>
+        </form>
+        <div class="state" data-sent hidden tabindex="-1">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          <h2 class="h2">Message sent</h2>
+          <p>Thanks. We'll reply to <span data-sent-email></span> within two working days.</p>
+          <a class="btn btn--secondary" href="shop.html">Back to the shop</a>
+        </div>
       </div>
-
-      <div class="row">
-        <span>Location</span>
-        <span>India</span>
-      </div>
-
-      <div class="row">
-        <span>Response Time</span>
-        <span>Within 24 Hours</span>
-      </div>
-
     </div>
+  </main>
 
-  </div>
-
-</section>
-
-<footer class="footer">
-
-  <div class="footer-logo">
-    <h2>NOIRE</h2>
-    <p>Modern Fashion. Timeless Style.</p>
-  </div>
-
-  <div class="footer-links">
-
-    <div>
-      <h4>SHOP</h4>
-      <a href="index.html">New Arrivals</a>
-      <a href="wishlist.html">Wishlist</a>
-      <a href="cart.html">Cart</a>
-    </div>
-
-    <div>
-      <h4>ACCOUNT</h4>
-      <a href="account.html">My Account</a>
-      <a href="orders.html">Orders</a>
-    </div>
-
-    <div>
-      <h4>SUPPORT</h4>
-      <a href="contact.html">Contact</a>
-      <a href="about.html">About Us</a>
-    </div>
-
-  </div>
-
-  <div class="footer-copy">
-    © 2026 NOIRE. All Rights Reserved.
-  </div>
-
-</footer>
-
+  <div id="site-footer"></div>
 </body>
 </html>
