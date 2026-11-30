@@ -59,8 +59,9 @@ function setStep(step) {
   (step === "details" ? detailsStep : paymentStep).setAttribute("aria-current", "step");
 
   const back = $("[data-back]");
-  back.textContent = step === "payment" ? "Back to details" : "Back to bag";
+  $("[data-back-label]").textContent = step === "payment" ? "Back to details" : "Back to bag";
   back.setAttribute("href", step === "payment" ? "#details" : "bag.html");
+  $("[data-step-compact]").textContent = step === "payment" ? "Step 3 of 4 · Payment" : "Step 2 of 4 · Details";
   window.scrollTo({ top: 0 });
 }
 
