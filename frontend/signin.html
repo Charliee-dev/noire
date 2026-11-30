@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — NOIRE</title>
+  <meta name="description" content="Sign in to your NOIRE account.">
+  <meta name="robots" content="noindex">
+  <meta property="og:image" content="images/share.jpg">
+  <meta name="theme-color" content="#F7F5F1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="js/pages/auth.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="auth">
+      <div class="auth__media"><img src="images/editorial/campaign-corduroy-bench-1024.webp" width="1024" height="1280" alt=""></div>
+      <div class="auth__form">
+        <form novalidate data-auth data-mode="signin">
+          <div style="display:grid;gap:var(--space-2)">
+            <h1 class="h1">Sign in</h1>
+            <p class="body-s muted">Use your email and password to see orders, your wishlist and saved addresses.</p>
+          </div>
+          <div class="form-error" tabindex="-1" hidden data-form-error></div>
+        <div class="field">
+          <label class="field__label" for="f-email">Email</label>
+          <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-password">Password</label>
+          <input class="field__input" id="f-password" name="password" type="password" autocomplete="current-password" required>
+          
+        </div>
+          <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+          <p class="auth__switch"><span class="muted">New to NOIRE?</span><a class="link--inline" style="text-decoration:underline;text-underline-offset:3px" href="signup.html" data-switch>Create an account</a></p>
+          
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

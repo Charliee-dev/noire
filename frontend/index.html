@@ -1,195 +1,120 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOIRE | Premium Menswear</title>
-    <link rel="shortcut icon" href="images/icons/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOIRE — Considered menswear in natural fibres</title>
+  <meta name="description" content="Shirts, knitwear and trousers in linen, cotton and merino, cut to be worn for years. Free shipping over ₹5,000 and free 14-day returns.">
+  <meta property="og:title" content="NOIRE — Considered menswear">
+  <meta property="og:description" content="Shirts, knitwear and trousers in natural fibres, cut to be worn for years.">
+  <meta property="og:image" content="images/share.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F7F5F1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="images/editorial/hero-linen-room-1536.webp" imagesrcset="images/editorial/hero-linen-room-960.webp 960w, images/editorial/hero-linen-room-1536.webp 1536w" imagesizes="100vw">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="js/pages/home.js"></script>
 </head>
 <body>
-<div class="hero-image">
-  <img src="images/hero-image/model.png">
-    <div class="hero-content">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
 
-    <a href="index.html" class="logo-link">
-  <h1>NOIRE</h1>
-</a>
-
-    <p class="hero-subtitle">
-        Premium Menswear For Modern Living
-    </p>
-
-    <p class="hero-text">
-        Modern essentials designed for confidence,
-simplicity and timeless everyday style.
-    </p>
-
-    <a href="#product-list" class="hero-btn">
-        SHOP COLLECTION
-    </a>
-
-</div>
-
-<div class="whiteicons">
-        <img src="images/icons/search.svg" id="searchBtn" alt="Search">
-        <img 
-  src="images/icons/profile.svg"
-  id="accountBtn"
-  alt="Profile"
-  class="profile-icon"
->
-        <div id="cartBtn" class="cart-icon">
-  <img src="images/icons/cart.svg" alt="Cart">
-  <span id="cart-count">0</span>
-</div>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img src="images/editorial/hero-linen-room-1536.webp"
+             srcset="images/editorial/hero-linen-room-960.webp 960w, images/editorial/hero-linen-room-1536.webp 1536w"
+             sizes="100vw" width="1536" height="864" fetchpriority="high"
+             alt="A man in a sand linen camp-collar shirt and charcoal pleated trousers stands in a sunlit room.">
+      </div>
+      <div class="container">
+        <div class="hero__copy">
+          <p class="label">The linen edit</p>
+          <h1 class="display-xl" id="hero-title">Quietly made.</h1>
+          <p class="body-l">Natural fibres, honest cuts and colours that age well. Shirts, knitwear and trousers designed to be worn for years, not a season.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="shop.html">Shop the collection</a>
+            <a class="link" href="about.html">Our approach</a>
+          </div>
         </div>
-</div>
-<section class="gridsection">
-  <h2 class="section-title">
-    NEW ARRIVALS
-</h2>
-    <div class="gridcontainer" id="product-list">
-  <p id="loading-products">Loading products...</p>
-</div>
+      </div>
+    </section>
 
-</section>
-<div class="overlay" id="overlay">
-  <div class="login-box">
+    <section class="section container" aria-labelledby="categories-title">
+      <div class="section-head"><h2 class="h2" id="categories-title">Shop by category</h2></div>
+      <ul class="categories" role="list">
+        <li class="reveal"><a class="category" href="shop.html?category=shirts">
+          <div class="category__media"><img src="images/products/oxford-button-down-white.webp" srcset="images/products/oxford-button-down-white-sm.webp 480w, images/products/oxford-button-down-white.webp 960w" sizes="(max-width: 767px) 80px, 33vw" width="480" height="600" alt="" loading="lazy"></div>
+          <div class="category__caption"><span class="h3">Shirts</span><span class="caption muted">5 styles</span></div>
+        </a></li>
+        <li class="reveal"><a class="category" href="shop.html?category=polos-knits">
+          <div class="category__media"><img src="images/products/merino-knit-polo-navy.webp" srcset="images/products/merino-knit-polo-navy-sm.webp 480w, images/products/merino-knit-polo-navy.webp 960w" sizes="(max-width: 767px) 80px, 33vw" width="480" height="600" alt="" loading="lazy"></div>
+          <div class="category__caption"><span class="h3">Polos &amp; Knits</span><span class="caption muted">2 styles</span></div>
+        </a></li>
+        <li class="reveal"><a class="category" href="shop.html?category=trousers">
+          <div class="category__media"><img src="images/products/pleated-wide-trousers-charcoal.webp" srcset="images/products/pleated-wide-trousers-charcoal-sm.webp 480w, images/products/pleated-wide-trousers-charcoal.webp 960w" sizes="(max-width: 767px) 80px, 33vw" width="480" height="600" alt="" loading="lazy"></div>
+          <div class="category__caption"><span class="h3">Trousers</span><span class="caption muted">1 style</span></div>
+        </a></li>
+      </ul>
+    </section>
 
-    <div class="login-header">
-      <h2>SIGN IN</h2>
-      <span id="closeBtn">✕</span>
-    </div>
+    <section class="section container" aria-labelledby="new-title">
+      <div class="section-head">
+        <h2 class="h2" id="new-title">New arrivals</h2>
+        <a class="link" href="shop.html">View all</a>
+      </div>
+      <div class="product-grid" data-new-arrivals aria-busy="true"></div>
+    </section>
 
-   <form id="loginForm" novalidate>
+    <section class="section container" aria-labelledby="approach-title">
+      <div class="split">
+        <div class="split__media reveal">
+          <img src="images/editorial/campaign-corduroy-bench-1024.webp" srcset="images/editorial/campaign-corduroy-bench-640.webp 640w, images/editorial/campaign-corduroy-bench-1024.webp 1024w" sizes="(max-width: 767px) 100vw, 50vw" width="1024" height="1280" loading="lazy"
+               alt="A man sits on a pale oak bench in a tobacco corduroy overshirt and charcoal trousers.">
+        </div>
+        <div class="split__copy reveal">
+          <p class="label muted">Our approach</p>
+          <h2 class="display-l" id="approach-title">Fewer, better things.</h2>
+          <p class="body-l muted">We start with the cloth: linen that softens as it is washed, corduroy with a dense pile, merino fine enough to wear next to skin. Then we keep the cut simple, so the piece works with everything else you own.</p>
+          <ul class="principles" role="list">
+            <li><strong class="price">Natural fibres</strong><span class="body-s muted">Linen, cotton, wool. Nothing that sheds plastic in the wash.</span></li>
+            <li><strong class="price">Considered fits</strong><span class="body-s muted">Relaxed through the body, clean at the shoulder.</span></li>
+            <li><strong class="price">Made to last</strong><span class="body-s muted">Reinforced seams and buttons sewn to stay on.</span></li>
+          </ul>
+          <div><a class="btn btn--secondary" href="about.html">Read our story</a></div>
+        </div>
+      </div>
+    </section>
 
-  <p class="login-desc">
-    LOGIN WITH EMAIL & PASSWORD
-  </p>
+    <section class="section section--last container" aria-label="Service">
+      <ul class="services" role="list">
+        <li class="reveal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h11v10H3zM14 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
+          <strong class="price">Free shipping over <span data-config="freeShippingThreshold">₹5,000</span></strong>
+          <span class="body-s muted">Orders below that ship for <span data-config="shippingFee">₹149</span>. Delivered in 3–5 working days.</span>
+        </li>
+        <li class="reveal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6L5 10l4 4"/><path d="M5 10h9.5a4.5 4.5 0 0 1 0 9H11"/></svg>
+          <strong class="price">14-day returns</strong>
+          <span class="body-s muted">Unworn pieces with tags attached can be returned within 14 days of delivery.</span>
+        </li>
+        <li class="reveal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <strong class="price">Secure checkout</strong>
+          <span class="body-s muted">Payments are processed by Razorpay. We never see or store your card details.</span>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-  <div class="row">
-    <input type="email" id="loginEmail" placeholder="Email">
-  </div>
-
-<p id="forgotPasswordLink" class="forgot-link">
-  Forgot Password?
-</p>
-
-<div id="resetSection" style="display:none;">
-
-  <div class="row">
-    <input type="email"
-           id="resetEmail"
-           placeholder="Email">
-  </div>
-
-  <div class="row">
-    <input type="password"
-           id="resetNewPassword"
-           placeholder="New Password">
-  </div>
-
-  <div class="row">
-    <input type="password"
-           id="resetConfirmPassword"
-           placeholder="Confirm Password">
-  </div>
-
-  <button
-    type="button"
-    id="resetPasswordBtn"
-    class="verify-btn">
-    RESET PASSWORD
-  </button>
-
-</div>
-
-  <button type="button" id="loginBtn" class="verify-btn">
-    LOGIN
-  </button>
-  
-  <button type="button" id="signupBtn" class="verify-btn">
-  CREATE ACCOUNT
-</button>
-
-  <div class="divider">
-    <span></span>
-    <p>OR</p>
-    <span></span>
-  </div>
-
-  <button type="button" class="guest-btn" onclick="closeModal()">
-    CONTINUE AS GUEST
-  </button>
-
-</form>
-
-    <p class="secure">🔒 All data is kept secure</p>
-
-  </div>
-</div>
-
-<div class="search-overlay" id="searchOverlay">
-
-  <div class="search-box">
-
-    <input 
-      type="text" 
-      id="searchInput" 
-      placeholder="Search products..."
-    >
-
-    <div id="searchResults"></div>
-
-  </div>
-
-</div>
-
-<footer class="footer">
-
-  <div class="footer-logo">
-    <h2>NOIRE</h2>
-    <p>Premium Menswear. Timeless Style.</p>
-  </div>
-
-  <div class="footer-links">
-
- <div>
-  <h4>Shop</h4>
-
-  <a href="index.html">New Arrivals</a>
-
-  <a href="wishlist.html">Wishlist</a>
-
-  <a href="cart.html">Cart</a>
-</div>
-
-  <div>
-  <h4>NOIRE</h4>
-
-  <a href="about.html">About</a>
-
-  <a href="contact.html">Contact</a>
-
-</div>
-
-    <div>
-      <h4>Account</h4>
-      <a href="account.html">My Account</a>
-      <a href="orders.html">Orders</a>
-    </div>
-
-  </div>
-
-  <p class="footer-copy">
-    © 2026 NOIRE. All Rights Reserved.
-  </p>
-
-</footer>
-
-<script src="script.js"></script>
-
-
+  <div id="site-footer"></div>
 </body>
 </html>
