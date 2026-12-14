@@ -205,7 +205,7 @@ async function pay() {
     name: "NOIRE",
     description: `Order ${order.number}`,
     prefill: order.prefill,
-    theme: { color: "#151515" },
+    theme: { color: "#000000" },
     handler: async (response) => {
       setBusy(button, true, "Confirming payment…");
       try {
