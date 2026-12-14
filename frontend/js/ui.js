@@ -22,8 +22,15 @@ export function toast(message, { tone = "success", action } = {}) {
   }`;
   toastRegion.append(el);
   // Errors stay until the next action; confirmations clear themselves.
-  if (tone !== "error") setTimeout(() => el.remove(), 4000);
-  else setTimeout(() => el.remove(), 8000);
+  setTimeout(() => dismiss(el), tone === "error" ? 8000 : 4000);
+}
+
+/** Lets a toast play its exit transition before it is removed. */
+function dismiss(el) {
+  el.classList.add("is-leaving");
+  const done = () => el.remove();
+  el.addEventListener("transitionend", done, { once: true });
+  setTimeout(done, 400); // also removes it when transitions are off
 }
 
 /* ---------- Dialogs ---------- */
@@ -130,3 +137,23 @@ export function revealOnScroll(root = document) {
 }
 
 export const params = () => new URLSearchParams(location.search);
+
+/* ---------- Image fade-in ----------
+ * motion.css hides product and editorial images until they have loaded, then
+ * fades them in. The marking happens here, so pages without JS never hide anything. */
+const markLoaded = (event) => {
+  if (event.target instanceof HTMLImageElement) event.target.classList.add("is-loaded");
+};
+export function watchImages() {
+  document.addEventListener("load", markLoaded, true);
+  document.addEventListener("error", markLoaded, true); // a broken image still shows its alt text
+  for (const img of document.images) if (img.complete) img.classList.add("is-loaded");
+}
+
+/** Replays the small bounce on an element, e.g. the bag count after an add. */
+export function bump(el) {
+  if (!el) return;
+  el.classList.remove("is-bumped");
+  void el.offsetWidth; // restart the animation
+  el.classList.add("is-bumped");
+}

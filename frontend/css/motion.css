@@ -1,0 +1,117 @@
+/*
+ * Motion. Loaded last so it can refine the components it animates.
+ *
+ * Principles
+ * - Motion explains change: things enter from where they come from and leave the same way.
+ * - Only opacity and transform are animated, so every effect stays on the compositor.
+ * - Short and decelerating: 150–450 ms on an ease-out curve; nothing loops except loading states.
+ * - Everything here is skipped under prefers-reduced-motion, and nothing is hidden without JS.
+ */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-enter: 450ms;
+  --dur-exit: 200ms;
+  --stagger: 60ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Page transitions (same-origin navigations) ---------- */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 180ms var(--ease-in-out) both page-out; }
+  ::view-transition-new(root) { animation: 320ms var(--ease-out) both page-in; }
+  @keyframes page-out { to { opacity: 0; } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(6px); } }
+  /* The header stays put while the page underneath changes. */
+  .header { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation: none; }
+
+  /* ---------- Images fade in once decoded, instead of popping in ---------- */
+  .js :is(.card__media, .category__media, .gallery figure, .split__media, .wide-media, .auth__media, .line__media) img {
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out), transform var(--dur-slow) var(--ease);
+  }
+  .js :is(.card__media, .category__media, .gallery figure, .split__media, .wide-media, .auth__media, .line__media) img.is-loaded { opacity: 1; }
+
+  /* ---------- Home hero: copy rises in, photo settles ---------- */
+  .js .hero__media img { animation: hero-settle 1600ms var(--ease-out) both; }
+  .js .hero__copy > * { animation: rise var(--dur-enter) var(--ease-out) both; }
+  .js .hero__copy > :nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
+  .js .hero__copy > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+  .js .hero__copy > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+  @keyframes hero-settle { from { transform: scale(1.06); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+  /* ---------- Product grids: cards arrive in a short wave ---------- */
+  .product-grid > .card:not([aria-hidden]) { animation: rise var(--dur-enter) var(--ease-out) both; }
+  .product-grid > .card:nth-child(4n + 2) { animation-delay: calc(var(--stagger) * 1); }
+  .product-grid > .card:nth-child(4n + 3) { animation-delay: calc(var(--stagger) * 2); }
+  .product-grid > .card:nth-child(4n + 4) { animation-delay: calc(var(--stagger) * 3); }
+
+  /* Scroll reveals use the same curve as everything else. */
+  .js .reveal { transition-timing-function: var(--ease-out); transition-duration: 600ms; }
+  .js .categories .reveal:nth-child(2) { transition-delay: calc(var(--stagger) * 1); }
+  .js .categories .reveal:nth-child(3) { transition-delay: calc(var(--stagger) * 2); }
+
+  /* ---------- Hover and press feedback ---------- */
+  .btn { transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease-out); }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .icon-btn, .card__wish, .wish-toggle { transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease); }
+  .icon-btn:active, .card__wish:active, .wish-toggle:active { transform: scale(0.9); }
+  .card__wish[aria-pressed="true"] .icon, .wish-toggle[aria-pressed="true"] .icon { animation: pop 300ms var(--ease-out); }
+  @keyframes pop { 40% { transform: scale(1.25); } }
+  .size, .swatch { transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease-out); }
+  .size:active:not(:disabled) { transform: scale(0.96); }
+  .bag-count.is-bumped { animation: pop 350ms var(--ease-out); }
+
+  /* ---------- Toasts leave the way they came ---------- */
+  .toast { animation: toast-in 300ms var(--ease-out); transition: opacity var(--dur-exit) var(--ease), transform var(--dur-exit) var(--ease); }
+  .toast.is-leaving { opacity: 0; transform: translateY(8px); }
+
+  /* ---------- Accordions open smoothly where the browser can size to auto ---------- */
+  @supports (interpolate-size: allow-keywords) {
+    .accordion { interpolate-size: allow-keywords; }
+    .accordion details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 300ms var(--ease-out), content-visibility 300ms allow-discrete;
+    }
+    .accordion details[open]::details-content { block-size: auto; }
+  }
+  .accordion summary::after { transition: transform 300ms var(--ease-out); }
+
+  /* ---------- Dialogs animate in AND out ----------
+   * Browsers that can transition a dialog's display and top-layer state get
+   * entry and exit transitions; others keep the entry keyframes in components.css. */
+  @supports (transition-behavior: allow-discrete) {
+    .dialog {
+      animation: none;
+      transition:
+        transform var(--dur-mid) var(--ease-out),
+        opacity var(--dur-mid) var(--ease-out),
+        overlay var(--dur-mid) allow-discrete,
+        display var(--dur-mid) allow-discrete;
+    }
+    .dialog--drawer { transform: translateX(100%); }
+    .dialog--drawer-left { transform: translateX(-100%); }
+    .dialog--modal, .dialog--top { opacity: 0; transform: translateY(8px); }
+    .dialog[open] { transform: none; opacity: 1; }
+    @starting-style {
+      .dialog--drawer[open] { transform: translateX(100%); }
+      .dialog--drawer-left[open] { transform: translateX(-100%); }
+      .dialog--modal[open], .dialog--top[open] { opacity: 0; transform: translateY(8px); }
+    }
+    .dialog::backdrop {
+      opacity: 0;
+      transition: opacity var(--dur-mid) var(--ease), overlay var(--dur-mid) allow-discrete, display var(--dur-mid) allow-discrete;
+    }
+    .dialog[open]::backdrop { opacity: 1; }
+    @starting-style { .dialog[open]::backdrop { opacity: 0; } }
+
+    @media (max-width: 767px) {
+      .dialog--sheet { transform: translateY(100%); }
+      .dialog--sheet[open] { transform: none; }
+      @starting-style { .dialog--sheet[open] { transform: translateY(100%); } }
+    }
+  }
+}
