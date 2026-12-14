@@ -42,15 +42,15 @@ describe("admin", () => {
   });
 
   it("archives instead of deleting", async () => {
-    const resort = await product("resort-shirt");
-    await h.api().delete(`/api/admin/products/${resort.id}`).set("Authorization", admin.auth).expect(200);
-    await h.api().get("/api/products/resort-shirt").expect(404);
-    assert.ok(await product("resort-shirt"));
+    const dyed = await product("garment-dyed-linen-shirt");
+    await h.api().delete(`/api/admin/products/${dyed.id}`).set("Authorization", admin.auth).expect(200);
+    await h.api().get("/api/products/garment-dyed-linen-shirt").expect(404);
+    assert.ok(await product("garment-dyed-linen-shirt"));
   });
 
   it("moves orders forward through fulfilment only", async () => {
     const camp = await product("linen-camp-collar-shirt");
-    await h.api().post("/api/cart/items").set("Authorization", customer.auth).send({ productId: camp.id, colour: "sand", size: "M" }).expect(201);
+    await h.api().post("/api/cart/items").set("Authorization", customer.auth).send({ productId: camp.id, colour: "chalk", size: "M" }).expect(201);
     const data = (await h.api().post("/api/payment/create-order").set("Authorization", customer.auth).send({ address: ADDRESS }).expect(201)).body.data;
     await h.api().post("/api/payment/verify").set("Authorization", customer.auth).send({
       razorpay_order_id: data.razorpayOrderId,

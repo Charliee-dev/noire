@@ -13,7 +13,7 @@ initLayout();
 /** Garment measurements (cm), taken flat and doubled; trousers by waist size. */
 const SIZE_GUIDES = {
   tops: {
-    title: "Shirts, polos & knits",
+    title: "Shirts & tailoring",
     columns: ["Size", "Chest", "Length", "Fits chest"],
     rows: [["XS", 104, 70, "86–91"], ["S", 110, 72, "91–96"], ["M", 116, 74, "96–101"], ["L", 122, 76, "101–106"], ["XL", 128, 78, "106–112"], ["XXL", 134, 80, "112–118"]],
     note: "Garment measurements in cm, taken flat and doubled. Between sizes? Size down for a closer fit; the cut is relaxed.",
@@ -194,7 +194,7 @@ function bindEvents() {
 
 async function renderRelated() {
   const all = await getProducts();
-  // Other categories first, so a shirt suggests trousers and knitwear.
+  // Other categories first, so a shirt suggests trousers and tailoring.
   const others = all.filter((p) => p.id !== product.id);
   const related = [...others.filter((p) => p.category !== product.category), ...others.filter((p) => p.category === product.category)].slice(0, 4);
   $("[data-related-grid]").innerHTML = related.map((p) => productCard(p, { showNew: false })).join("");

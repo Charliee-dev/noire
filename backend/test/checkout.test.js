@@ -15,7 +15,7 @@ describe("checkout", () => {
   });
 
   const fillBag = async () => {
-    for (const body of [{ productId: camp.id, colour: "sand", size: "M" }, { productId: trousers.id, colour: "charcoal", size: "32" }]) {
+    for (const body of [{ productId: camp.id, colour: "chalk", size: "M" }, { productId: trousers.id, colour: "stone", size: "32" }]) {
       await h.api().post("/api/cart/items").set("Authorization", s.auth).send(body).expect(201);
     }
   };
@@ -65,7 +65,7 @@ describe("checkout", () => {
 
   it("stops checkout when an item sold out in the meantime", async () => {
     await fillBag();
-    await trousers.updateOne({ $set: { "inventory.$[r].qty": 0 } }, { arrayFilters: [{ "r.colour": "charcoal", "r.size": "32" }] });
+    await trousers.updateOne({ $set: { "inventory.$[r].qty": 0 } }, { arrayFilters: [{ "r.colour": "stone", "r.size": "32" }] });
     const res = await createOrder(409);
     assert.equal(res.body.errors.lines[0].issue, "sold_out");
     assert.equal(h.razorpay.created.length, 0);
@@ -95,7 +95,7 @@ describe("checkout", () => {
 
   it("confirms payment, takes stock once and empties the bag", async () => {
     await fillBag();
-    const before = await stockOf("linen-camp-collar-shirt", "sand", "M");
+    const before = await stockOf("linen-camp-collar-shirt", "chalk", "M");
     const data = (await createOrder()).body.data;
 
     const order = (await verify(data)).body.data;
@@ -103,7 +103,7 @@ describe("checkout", () => {
     assert.equal(order.status, "Paid");
     assert.deepEqual(order.statusHistory.map((e) => e.status), ["Placed", "Paid"]);
     assert.equal(order.total, 8480);
-    assert.equal(await stockOf("linen-camp-collar-shirt", "sand", "M"), before - 1);
+    assert.equal(await stockOf("linen-camp-collar-shirt", "chalk", "M"), before - 1);
 
     const bag = (await h.api().get("/api/cart").set("Authorization", s.auth).expect(200)).body.data;
     assert.equal(bag.lines.length, 0);
@@ -115,31 +115,31 @@ describe("checkout", () => {
     // Replaying the same successful callback must not create a second order or take stock again.
     const again = (await verify(data)).body.data;
     assert.equal(again.id, order.id);
-    assert.equal(await stockOf("linen-camp-collar-shirt", "sand", "M"), before - 1);
+    assert.equal(await stockOf("linen-camp-collar-shirt", "chalk", "M"), before - 1);
     assert.equal(await Order.countDocuments({ paid: true }), 1);
   });
 
   it("handles two simultaneous confirmations as one", async () => {
     await fillBag();
-    const before = await stockOf("pleated-wide-trousers", "charcoal", "32");
+    const before = await stockOf("pleated-wide-trousers", "stone", "32");
     const data = (await createOrder()).body.data;
     await Promise.all([verify(data), verify(data)]);
-    assert.equal(await stockOf("pleated-wide-trousers", "charcoal", "32"), before - 1);
+    assert.equal(await stockOf("pleated-wide-trousers", "stone", "32"), before - 1);
   });
 
   it("records a stock shortfall instead of going below zero", async () => {
     await fillBag();
     const data = (await createOrder()).body.data;
     // Someone else bought the last pair between checkout and payment.
-    await trousers.updateOne({ $set: { "inventory.$[r].qty": 0 } }, { arrayFilters: [{ "r.colour": "charcoal", "r.size": "32" }] });
-    const campBefore = await stockOf("linen-camp-collar-shirt", "sand", "M");
+    await trousers.updateOne({ $set: { "inventory.$[r].qty": 0 } }, { arrayFilters: [{ "r.colour": "stone", "r.size": "32" }] });
+    const campBefore = await stockOf("linen-camp-collar-shirt", "chalk", "M");
 
     const order = (await verify(data)).body.data;
     assert.equal(order.paid, true);
     assert.equal(order.stockShortfall, true);
-    assert.equal(await stockOf("pleated-wide-trousers", "charcoal", "32"), 0);
+    assert.equal(await stockOf("pleated-wide-trousers", "stone", "32"), 0);
     // The shirt decrement was rolled back, so stock is consistent.
-    assert.equal(await stockOf("linen-camp-collar-shirt", "sand", "M"), campBefore);
+    assert.equal(await stockOf("linen-camp-collar-shirt", "chalk", "M"), campBefore);
   });
 
   it("can save the address to the account during checkout", async () => {
