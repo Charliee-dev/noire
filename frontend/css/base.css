@@ -85,14 +85,14 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--border-strong);
+  outline: 2px solid var(--action-accent);
   outline-offset: 3px;
   border-radius: var(--radius-focus);
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--text-primary);
+  color: var(--bg-page);
 }
 
 /* ---- Type helpers ---- */

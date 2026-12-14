@@ -27,11 +27,12 @@
   align-items: center;
   height: var(--header-h);
 }
-.header__nav { display: flex; gap: var(--space-6); }
+.header__nav { display: flex; gap: var(--space-5); }
 .header__nav a {
   font: var(--label);
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
+  white-space: nowrap;
   padding-block: var(--space-2);
   background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
   transition: background-size var(--dur-mid) var(--ease);
@@ -43,7 +44,7 @@
 .header__end { justify-content: flex-end; }
 .header__mobile { display: none; }
 .wordmark {
-  font: 400 1.75rem / 1 var(--font-display);
+  font: 700 1.5rem / 1 var(--font-ui);
   letter-spacing: 0.18em;
   padding-left: 0.18em; /* optically centres the tracked wordmark */
 }
@@ -62,7 +63,8 @@
   font: 500 0.625rem / 1 var(--font-ui);
 }
 
-@media (max-width: 1023px) {
+/* The header switches to the menu button before the six-item nav can meet the centred wordmark. */
+@media (max-width: 1199px) {
   .header__nav { display: none; }
   .header__mobile { display: flex; }
   .header__start .desktop-only,

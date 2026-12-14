@@ -7,6 +7,7 @@
   justify-content: center;
   gap: var(--space-2);
   min-width: 120px;
+  border-radius: var(--radius-control);
   min-height: 48px;
   padding: 0 var(--space-6);
   border: 1px solid transparent;
@@ -66,6 +67,7 @@
 /* ---------- Badge ---------- */
 .badge {
   display: inline-block;
+  border-radius: var(--radius-focus);
   padding: var(--space-1) var(--space-2);
   background: var(--bg-surface);
   font: var(--label);
@@ -90,13 +92,13 @@
   padding: var(--space-3) var(--space-4);
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   font: var(--body);
   appearance: none;
   transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 .field__input::placeholder { color: var(--text-secondary); }
-.field__input:hover { border-color: var(--mute); }
+.field__input:hover { border-color: var(--border-hover); }
 .field__input:focus {
   outline: none;
   border-color: var(--border-strong);
@@ -105,7 +107,7 @@
 textarea.field__input { min-height: 160px; resize: vertical; }
 select.field__input {
   padding-right: var(--space-7);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23151515' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23f2f2f2' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
 }
@@ -119,6 +121,7 @@ select.field__input {
 
 .form-error {
   display: flex;
+  border-radius: var(--radius-control);
   gap: var(--space-3);
   align-items: flex-start;
   padding: var(--space-3) var(--space-4);
@@ -151,7 +154,7 @@ select.field__input {
 }
 .choice input[type="radio"] { border-radius: 50%; }
 .choice input[type="checkbox"]:checked {
-  background: var(--action-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7F5F1' stroke-width='2'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / 16px no-repeat;
+  background: var(--action-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / 16px no-repeat;
 }
 .choice input[type="radio"]:checked::after {
   content: "";
@@ -190,6 +193,7 @@ select.field__input {
 .sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: var(--space-2); max-width: 376px; }
 .size {
   min-height: 44px;
+  border-radius: var(--radius-control);
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   font: var(--body-s);
@@ -202,6 +206,8 @@ select.field__input {
 /* ---------- Quantity stepper ---------- */
 .qty {
   display: inline-flex;
+  border-radius: var(--radius-control);
+  overflow: hidden;
   align-items: center;
   border: 1px solid var(--border-default);
   background: var(--bg-surface);
@@ -234,10 +240,10 @@ select.field__input {
   width: 24px;
   height: 24px;
   flex: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151515' stroke-width='1.5'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2f2f2' stroke-width='1.5'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .accordion details[open] summary::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151515' stroke-width='1.5'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2f2f2' stroke-width='1.5'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
 }
 .accordion__body { padding: 0 var(--space-7) var(--space-5) 0; font: var(--body-s); color: var(--text-secondary); }
 
@@ -260,6 +266,7 @@ select.field__input {
 @media (max-width: 767px) { .card { gap: var(--space-3); } }
 .card__media {
   position: relative;
+  border-radius: var(--radius-card);
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--bg-subtle);
@@ -283,7 +290,7 @@ select.field__input {
   z-index: 1;
   transition: opacity var(--dur-fast) var(--ease);
 }
-.card__wish[aria-pressed="true"] .icon { fill: var(--ink); }
+.card__wish[aria-pressed="true"] .icon { fill: var(--text-primary); }
 .card__body { display: grid; gap: var(--space-1); }
 .card__name { font: var(--body); }
 .card__name a::after { content: ""; position: absolute; inset: 0; }
@@ -315,7 +322,7 @@ select.field__input {
   padding-block: var(--space-5);
   border-bottom: 1px solid var(--border-default);
 }
-.line__media { aspect-ratio: 4 / 5; background: var(--bg-subtle); }
+.line__media { aspect-ratio: 4 / 5; border-radius: var(--radius-control); overflow: hidden; background: var(--bg-subtle); }
 .line__media img { width: 100%; height: 100%; object-fit: cover; }
 .line__body { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .line__top { display: flex; justify-content: space-between; gap: var(--space-4); }
@@ -324,7 +331,7 @@ select.field__input {
 .line__issue { font: var(--caption); color: var(--status-error); }
 
 /* ---------- Order summary ---------- */
-.summary { display: grid; gap: var(--space-4); padding: var(--space-6); background: var(--bg-surface); }
+.summary { display: grid; gap: var(--space-4); padding: var(--space-6); background: var(--bg-subtle); border-radius: var(--radius-control); }
 .summary__row { display: flex; justify-content: space-between; gap: var(--space-4); font: var(--body-s); }
 .summary__row--total { padding-top: var(--space-4); border-top: 1px solid var(--border-default); font: 500 0.9375rem / 1.6 var(--font-ui); }
 @media (max-width: 767px) { .summary { padding: var(--space-5) var(--space-4); } }
@@ -341,6 +348,7 @@ select.field__input {
 /* ---------- Notice ---------- */
 .notice {
   display: flex;
+  border-radius: var(--radius-control);
   gap: var(--space-3);
   align-items: flex-start;
   padding: var(--space-3) var(--space-4);
@@ -370,6 +378,7 @@ select.field__input {
 @media (max-width: 767px) { .toasts { left: var(--space-4); right: var(--space-4); bottom: var(--space-4); } }
 .toast {
   display: flex;
+  border-radius: var(--radius-control);
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
@@ -392,7 +401,7 @@ select.field__input {
   background: var(--bg-page);
   color: var(--text-primary);
 }
-.dialog::backdrop { background: rgb(21 21 21 / 0.4); }
+.dialog::backdrop { background: var(--scrim); }
 .dialog[open] { display: flex; flex-direction: column; }
 .dialog__head {
   display: flex;
@@ -413,7 +422,7 @@ select.field__input {
   animation: drawer-in var(--dur-mid) var(--ease);
 }
 .dialog--drawer-left { margin: 0 auto 0 0; animation-name: drawer-in-left; }
-.dialog--modal { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 64px); margin: auto; animation: fade-in var(--dur-mid) var(--ease); }
+.dialog--modal { width: min(640px, calc(100vw - 32px)); border-radius: var(--radius-control); max-height: calc(100dvh - 64px); margin: auto; animation: fade-in var(--dur-mid) var(--ease); }
 .dialog--top { width: 100vw; margin: 0 0 auto; animation: fade-in var(--dur-mid) var(--ease); }
 @media (max-width: 767px) {
   .dialog--sheet { margin: auto 0 0; width: 100vw; height: auto; max-height: 88dvh; animation-name: sheet-in; }
