@@ -5,7 +5,7 @@
  */
 import { icon } from "./icons.js";
 import { esc, money } from "./format.js";
-import { $, $$, openDialog, closeOnBackdrop, toast, revealOnScroll } from "./ui.js";
+import { $, $$, openDialog, closeOnBackdrop, toast, revealOnScroll, watchImages, bump } from "./ui.js";
 import { isSignedIn } from "./session.js";
 import { getBag, getBagCount, setQuantity, removeLine } from "./bag.js";
 import { getProducts, getStoreConfig, CATEGORIES } from "./catalogue.js";
@@ -134,6 +134,7 @@ function dialogsHtml() {
 /* ---------- Bag count and drawer ---------- */
 function renderCount(count) {
   for (const el of $$("[data-bag-count]")) {
+    if (el.textContent !== "" && Number(el.textContent) !== count) bump(el);
     el.textContent = count;
     el.hidden = !count;
   }
@@ -281,6 +282,7 @@ function setupHearts() {
 
 /* ---------- Init ---------- */
 export function initLayout() {
+  watchImages();
   const header = $("#site-header");
   const footer = $("#site-footer");
   if (header) header.innerHTML = headerHtml();
