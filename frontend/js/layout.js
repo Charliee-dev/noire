@@ -109,7 +109,7 @@ function dialogsHtml() {
         <div class="search-body">
           <div class="search-suggestions">
             <h2 class="label muted">Popular searches</h2>
-            <ul role="list">${["Linen", "Camp collar", "Trousers", "Merino"].map((s) => `<li><button type="button" data-suggest="${s}">${s}</button></li>`).join("")}</ul>
+            <ul role="list">${["Linen", "Camp collar", "Trousers", "Blazer"].map((s) => `<li><button type="button" data-suggest="${s}">${s}</button></li>`).join("")}</ul>
           </div>
           <div class="search-results" aria-live="polite" data-search-results></div>
         </div>

@@ -9,7 +9,7 @@ import { esc, money, date } from "../js/format.js";
 import { $, $$, toast, setBusy, showFormError, showFieldErrors, clearFieldErrors } from "../js/ui.js";
 
 const NEXT = { Paid: "Shipped", Shipped: "Delivered" };
-const CATEGORY_NAMES = { shirts: "Shirts", "polos-knits": "Polos & Knits", trousers: "Trousers" };
+const CATEGORY_NAMES = { shirts: "Shirts", tailoring: "Tailoring", trousers: "Trousers", "polos-knits": "Polos & Knits (archived)" };
 let products = [];
 
 /* ---------- Access ---------- */

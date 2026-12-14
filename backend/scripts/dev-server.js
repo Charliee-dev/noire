@@ -69,8 +69,8 @@ async function seedLocalOrders(user) {
   const { shippingFor } = require("../services/pricing");
   const address = { name: "Arjun Mehta", phone: "+91 98765 43210", line1: "14 Hill Road, Bandra West", city: "Mumbai", state: "Maharashtra", postalCode: "400050" };
   const fixtures = [
-    { daysAgo: 18, status: "Delivered", lines: [["rugby-stripe-polo", "ivory-navy", "L", 1]] },
-    { daysAgo: 3, status: "Paid", lines: [["corduroy-overshirt", "tobacco", "L", 1], ["merino-knit-polo", "navy", "L", 1]] },
+    { daysAgo: 18, status: "Delivered", lines: [["linen-utility-shirt", "ecru", "L", 1]] },
+    { daysAgo: 3, status: "Paid", lines: [["tailored-sport-coat", "rust", "L", 1], ["unstructured-wool-blazer", "brown", "L", 1]] },
   ];
   for (const f of fixtures) {
     const items = [];

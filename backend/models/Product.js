@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 
-const CATEGORIES = ["shirts", "polos-knits", "trousers"];
+// "polos-knits" is kept so products archived from the v2 catalogue still validate.
+const CATEGORIES = ["shirts", "tailoring", "trousers", "polos-knits"];
 
 const colourSchema = new mongoose.Schema(
   {

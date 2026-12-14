@@ -12,7 +12,7 @@ function cached(key, load) {
 
 export const CATEGORIES = [
   { slug: "shirts", name: "Shirts" },
-  { slug: "polos-knits", name: "Polos & Knits" },
+  { slug: "tailoring", name: "Tailoring" },
   { slug: "trousers", name: "Trousers" },
 ];
 export const categoryName = (slug) => CATEGORIES.find((c) => c.slug === slug)?.name;

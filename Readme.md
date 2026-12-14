@@ -47,4 +47,4 @@ cd backend && npm test      # 43 API tests: pricing, checkout, payments, stock, 
 
 ## Credits
 
-Design, front end and back end by Chiranjeev Deka. Product and editorial images were generated for NOIRE; no third-party brand imagery is used.
+Design, front end and back end by Chiranjeev Deka. v3 product and editorial photography is from Pexels; see [`frontend/images/CREDITS.md`](frontend/images/CREDITS.md). No third-party brand imagery is used.
