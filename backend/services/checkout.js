@@ -83,14 +83,14 @@ function isValidSignature({ orderId, paymentId, signature }, secret) {
 
 async function confirmPayment({ user, orderId, paymentId, signature, secret }) {
   if (!isValidSignature({ orderId, paymentId, signature }, secret)) {
-    throw badRequest("We couldn't verify this payment. If you were charged, contact us with your order details.");
+    throw badRequest("We couldn’t verify this payment. If you were charged, contact us with your order details.");
   }
 
   const order = await Order.findOne({ "payment.orderId": orderId, user: user._id });
   if (!order) throw notFound("Order not found.");
   if (order.paid) return order; // already confirmed: a retry or a double submit
 
-  // Claim the order atomically so concurrent verifications can't both process it.
+  // Claim the order atomically so concurrent verifications can’t both process it.
   const now = new Date();
   const claimed = await Order.findOneAndUpdate(
     { _id: order._id, paid: false },

@@ -165,7 +165,7 @@ function loadRazorpay() {
     const script = document.createElement("script");
     script.src = RAZORPAY_SCRIPT;
     script.onload = resolve;
-    script.onerror = () => reject(new ApiError(0, "The payment window couldn't load. Check your connection and try again."));
+    script.onerror = () => reject(new ApiError(0, "The payment window couldn’t load. Check your connection and try again."));
     document.head.append(script);
   });
 }

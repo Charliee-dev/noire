@@ -90,7 +90,7 @@ module.exports = function adminRoutes({ requireAuth, requireAdmin }) {
     if (!order) throw notFound("Order not found.");
     const next = NEXT_STATUS[order.status];
     if (!next || req.body?.status !== next) {
-      throw badRequest(next ? `This order can only move to ${next}.` : `A ${order.status.toLowerCase()} order can't change status.`);
+      throw badRequest(next ? `This order can only move to ${next}.` : `A ${order.status.toLowerCase()} order can’t change status.`);
     }
     order.setStatus(next);
     await order.save();

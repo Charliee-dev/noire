@@ -40,9 +40,9 @@ module.exports = function authRoutes({ env, requireAuth, limiters }) {
     }
 
     const user = await User.findOne({ email: email.trim().toLowerCase() }).select("+password");
-    // Same message whether the email or the password is wrong, so accounts can't be enumerated.
+    // Same message whether the email or the password is wrong, so accounts can’t be enumerated.
     if (!user || !(await user.checkPassword(password))) {
-      throw unauthorized("That email and password don't match. Check both and try again.");
+      throw unauthorized("That email and password don’t match. Check both and try again.");
     }
 
     res.json({ success: true, data: session(user) });

@@ -15,7 +15,7 @@ module.exports = function contactRoutes({ limiters }) {
     v.collect();
 
     await ContactMessage.create({ name, email, orderNumber, message });
-    res.status(201).json({ success: true, message: "Thanks. We'll reply within two working days." });
+    res.status(201).json({ success: true, message: "Thanks. We’ll reply within two working days." });
   });
 
   return router;

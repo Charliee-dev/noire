@@ -43,7 +43,7 @@ export async function api(path, { method = "GET", body, signal } = {}) {
     });
   } catch (err) {
     if (signal?.aborted) throw err;
-    throw new ApiError(0, "We couldn't reach the server. Check your connection and try again.");
+    throw new ApiError(0, "We couldn’t reach the server. Check your connection and try again.");
   } finally {
     clearTimeout(timeout);
     clearTimeout(slowTimer);

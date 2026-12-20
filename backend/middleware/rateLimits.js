@@ -4,7 +4,7 @@ const DEFAULTS = Object.freeze({
   // Sign-in and sign-up: slows password guessing without getting in a real customer's way.
   auth: { windowMs: 15 * 60 * 1000, limit: 20, text: "Too many attempts. Please wait a few minutes and try again." },
   // Contact form: stops the inbox from being flooded.
-  contact: { windowMs: 60 * 60 * 1000, limit: 5, text: "You've sent several messages already. Please try again later." },
+  contact: { windowMs: 60 * 60 * 1000, limit: 5, text: "You’ve sent several messages already. Please try again later." },
 });
 
 /** Creates fresh limiters for one app instance; `overrides` lets tests change the limits. */

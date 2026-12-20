@@ -25,7 +25,7 @@ async function loadSelection(productId, colour, size) {
   const product = await Product.findOne({ _id: productId, active: true });
   if (!product) throw notFound("This product is no longer available.");
   if (!product.colourBySlug(colour) || !product.sizes.includes(size)) {
-    throw notFound("That colour and size combination doesn't exist.");
+    throw notFound("That colour and size combination doesn’t exist.");
   }
   return product.stockFor(colour, size);
 }
