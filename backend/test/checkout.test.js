@@ -149,3 +149,18 @@ describe("checkout", () => {
     assert.equal(me.address.postalCode, "400050");
   });
 });
+
+describe("unpaid order cleanup", () => {
+  let h;
+  before(async () => (h = await startHarness()));
+  after(() => h.stop());
+
+  it("expires unpaid checkout attempts after 7 days and never touches paid orders", async () => {
+    await Order.syncIndexes();
+    const ttl = (await Order.collection.indexes()).find((i) => i.name === "unpaid_order_ttl");
+    assert.ok(ttl, "TTL index exists");
+    assert.deepEqual(ttl.key, { createdAt: 1 });
+    assert.equal(ttl.expireAfterSeconds, 7 * 24 * 60 * 60);
+    assert.deepEqual(ttl.partialFilterExpression, { paid: false });
+  });
+});

@@ -68,4 +68,16 @@ orderSchema.methods.setStatus = function setStatus(status) {
 
 orderSchema.statics.STATUSES = STATUSES;
 
+/**
+ * Checkout attempts that were never paid are deleted after 7 days by
+ * MongoDB's TTL monitor. The partial filter means paid orders are never
+ * touched. Mongoose builds this index when the server connects.
+ */
+const UNPAID_ORDER_TTL_SECONDS = 7 * 24 * 60 * 60;
+orderSchema.index(
+  { createdAt: 1 },
+  { name: "unpaid_order_ttl", expireAfterSeconds: UNPAID_ORDER_TTL_SECONDS, partialFilterExpression: { paid: false } }
+);
+
 module.exports = mongoose.model("Order", orderSchema);
+module.exports.UNPAID_ORDER_TTL_SECONDS = UNPAID_ORDER_TTL_SECONDS;
