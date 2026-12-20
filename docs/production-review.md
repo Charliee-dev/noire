@@ -13,6 +13,7 @@ The store is in good shape for a public demo. Pricing, payment verification, acc
 | Medium | The storefront sent no security headers, so sign-in and checkout pages could be framed by another site (clickjacking). | `frontend/vercel.json` adds `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `nosniff`, a referrer policy and a permissions policy. A full script CSP was left out on purpose, see below. |
 | Medium | Changing the password did not sign out other devices: tokens stayed valid for 7 days. | `passwordChangedAt` on the user; `requireAuth` refuses tokens issued before it. The change-password response returns a fresh session. Test added. |
 | Low | Sign-in timing showed which emails have accounts (an unknown email skipped the bcrypt check). | Unknown emails are checked against a dummy hash. Test added. |
+| Low | Unpaid checkout attempts were never cleaned up. | A TTL index (`unpaid_order_ttl`) deletes orders with `paid: false` 7 days after creation; paid orders are never touched. Added 22 Dec 2026. Test added. |
 
 Tests: `npm test` in `backend/`, 45/45 pass.
 
@@ -35,7 +36,6 @@ Tests: `npm test` in `backend/`, 45/45 pass.
 | Medium | **No Razorpay webhook.** If a shopper pays and closes the tab before the browser calls `/api/payment/verify`, the order stays unpaid. | Add a `payment.captured` webhook endpoint verified with a webhook secret, and register it in the Razorpay dashboard. Matters before taking real payments. | Yes (Razorpay dashboard + new Render env var) |
 | Medium | **Free Render plan sleeps.** The first request after idle takes 30–50 s. The store shows a "waking the server" state, but shoppers still wait. | Paid instance, or an uptime pinger (against Render's spirit on the free plan). | Yes (cost) |
 | Low | **No script Content-Security-Policy on the storefront.** | Add `script-src 'self' https://checkout.razorpay.com` and matching `connect-src`/`frame-src` after testing a full test-mode checkout locally, so payments aren't blocked. | No, but needs a checkout test |
-| Low | **Unpaid checkout attempts are never cleaned up.** | TTL index on orders with `paid: false` (for example 7 days). | Yes (schema/index change) |
 | Low | **Tokens live in `localStorage`.** Normal for this design; XSS would expose them, which the escaping above guards against. | Keep as is, or move to httpOnly cookies with CSRF protection in a larger refactor. | Yes (refactor) |
 | Low | **No error monitoring.** Errors go to Render logs only. | Add an error tracker (for example Sentry) if the store takes real orders. | Yes (new service) |
 | Info | Sign-up says when an email already has an account. | Usual trade-off for clear UX; rate-limited. Keep. | No |
