@@ -11,6 +11,8 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, select: false },
     role: { type: String, enum: ["user", "admin"], default: "user" },
     address: { type: addressSchema, default: undefined },
+    // Tokens issued before this moment are refused, so a password change signs out other devices.
+    passwordChangedAt: { type: Date, select: false },
   },
   {
     timestamps: true,
@@ -20,6 +22,7 @@ const userSchema = new mongoose.Schema(
         delete ret._id;
         delete ret.__v;
         delete ret.password;
+        delete ret.passwordChangedAt;
         return ret;
       },
     },
@@ -28,6 +31,7 @@ const userSchema = new mongoose.Schema(
 
 userSchema.methods.setPassword = async function setPassword(plain) {
   this.password = await bcrypt.hash(plain, BCRYPT_ROUNDS);
+  if (!this.isNew) this.passwordChangedAt = new Date();
 };
 
 userSchema.methods.checkPassword = function checkPassword(plain) {
