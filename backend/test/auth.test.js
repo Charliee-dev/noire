@@ -77,6 +77,34 @@ describe("auth", () => {
     await h.api().put("/api/auth/me/password").set("Authorization", s.auth).send({ currentPassword: "linen2026", newPassword: "cotton2027" }).expect(200);
     await h.api().post("/api/auth/login").send({ email: "pw@example.com", password: "cotton2027" }).expect(200);
   });
+
+  it("signs out older sessions after a password change and returns a fresh one", async () => {
+    const s = await signUp(h, { email: "revoke@example.com" });
+    const other = await h.api().post("/api/auth/login").send({ email: "revoke@example.com", password: "linen2026" }).expect(200);
+    // JWT iat has one-second resolution, so let the existing tokens age past the change.
+    await new Promise((r) => setTimeout(r, 1100));
+
+    const changed = await h.api().put("/api/auth/me/password").set("Authorization", s.auth).send({ currentPassword: "linen2026", newPassword: "cotton2027" }).expect(200);
+    assert.ok(changed.body.data.token);
+    assert.equal(changed.body.data.user.passwordChangedAt, undefined);
+
+    await h.api().get("/api/auth/me").set("Authorization", s.auth).expect(401);
+    await h.api().get("/api/auth/me").set("Authorization", `Bearer ${other.body.data.token}`).expect(401);
+    await h.api().get("/api/auth/me").set("Authorization", `Bearer ${changed.body.data.token}`).expect(200);
+  });
+
+  it("checks a password even for an unknown email, so timing doesn’t reveal accounts", async () => {
+    await signUp(h, { email: "known@example.com" });
+    const time = async (email) => {
+      const start = process.hrtime.bigint();
+      await h.api().post("/api/auth/login").send({ email, password: "wrong12345" }).expect(401);
+      return Number(process.hrtime.bigint() - start) / 1e6;
+    };
+    const known = await time("known@example.com");
+    const unknown = await time("nobody@example.com");
+    // Both run one bcrypt comparison at cost 12; without the dummy check the unknown email returns in a few ms.
+    assert.ok(unknown > known * 0.5, `unknown ${unknown.toFixed(0)}ms vs known ${known.toFixed(0)}ms`);
+  });
 });
 
 describe("auth rate limit", () => {

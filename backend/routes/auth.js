@@ -1,4 +1,5 @@
 const express = require("express");
+const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 const { createValidator } = require("../lib/validate");
 const { conflict, unauthorized, badRequest } = require("../lib/httpError");
@@ -7,6 +8,9 @@ const { signToken } = require("../middleware/auth");
 module.exports = function authRoutes({ env, requireAuth, limiters }) {
   const authLimiter = limiters.auth;
   const router = express.Router();
+
+  // Compared against when the email is unknown, so both failures take as long as a real check.
+  const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", 12);
 
   const session = (user) => ({ token: signToken(user, env), user: user.toJSON() });
 
@@ -41,7 +45,8 @@ module.exports = function authRoutes({ env, requireAuth, limiters }) {
 
     const user = await User.findOne({ email: email.trim().toLowerCase() }).select("+password");
     // Same message whether the email or the password is wrong, so accounts can’t be enumerated.
-    if (!user || !(await user.checkPassword(password))) {
+    const matches = user ? await user.checkPassword(password) : (await bcrypt.compare(password, DUMMY_HASH), false);
+    if (!matches) {
       throw unauthorized("That email and password don’t match. Check both and try again.");
     }
 
@@ -84,7 +89,8 @@ module.exports = function authRoutes({ env, requireAuth, limiters }) {
     }
     await user.setPassword(next);
     await user.save();
-    res.json({ success: true, message: "Password updated." });
+    // Older tokens stop working, so hand back a fresh session for this device.
+    res.json({ success: true, message: "Password updated.", data: session(user) });
   });
 
   return router;
