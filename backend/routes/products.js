@@ -32,7 +32,7 @@ module.exports = function productRoutes() {
     const { key } = req.params;
     const query = /^[a-f\d]{24}$/i.test(key) ? { _id: key } : { slug: key.toLowerCase() };
     const product = await Product.findOne({ ...query, active: true });
-    if (!product) throw notFound("We couldn't find that product.");
+    if (!product) throw notFound("We couldn’t find that product.");
     res.json({ success: true, data: product });
   });
 
