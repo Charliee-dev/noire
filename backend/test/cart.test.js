@@ -93,4 +93,22 @@ describe("cart", () => {
     const qtys = res.body.data.lines.map((l) => [l.slug, l.size, l.qty]);
     assert.deepEqual(qtys, [["linen-camp-collar-shirt", "XS", 4], ["pleated-wide-trousers", "32", 1]]);
   });
+
+  it("keeps every item when a new bag is filled from several places at once", async () => {
+    await Promise.all([
+      add({ productId: camp.id, colour: "chalk", size: "M", qty: 1 }, 201),
+      add({ productId: camp.id, colour: "bone", size: "M", qty: 1 }, 201),
+      add({ productId: camp.id, colour: "chalk", size: "L", qty: 1 }, 201),
+    ]);
+    const res = await h.api().get("/api/cart").set("Authorization", s.auth).expect(200);
+    assert.equal(res.body.data.lines.length, 3);
+  });
+
+  it("counts every add when the same item is added at the same moment", async () => {
+    const body = { productId: camp.id, colour: "chalk", size: "M", qty: 1 };
+    await add(body, 201);
+    await Promise.all([add(body, 200), add(body, 200)]);
+    const res = await h.api().get("/api/cart").set("Authorization", s.auth).expect(200);
+    assert.equal(res.body.data.lines[0].qty, 3);
+  });
 });

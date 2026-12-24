@@ -109,9 +109,13 @@ async function confirmPayment({ user, orderId, paymentId, signature, secret }) {
   }
 
   // Remove the purchased lines from the bag; anything added since stays.
+  // The version bump makes a bag edit in progress retry instead of restoring them.
   await Cart.updateOne(
     { user: user._id },
-    { $pull: { items: { $or: claimed.items.map((i) => ({ product: i.product, colour: i.colour, size: i.size })) } } }
+    {
+      $pull: { items: { $or: claimed.items.map((i) => ({ product: i.product, colour: i.colour, size: i.size })) } },
+      $inc: { __v: 1 },
+    }
   );
 
   return claimed;

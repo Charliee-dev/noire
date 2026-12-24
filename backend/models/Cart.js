@@ -16,7 +16,8 @@ const cartSchema = new mongoose.Schema(
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, unique: true },
     items: { type: [cartItemSchema], default: [] },
   },
-  { timestamps: true }
+  // A save fails if the bag changed since it was read; routes/cart.js then retries.
+  { timestamps: true, optimisticConcurrency: true }
 );
 
 module.exports = mongoose.model("Cart", cartSchema);
