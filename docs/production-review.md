@@ -17,8 +17,9 @@ The store is in good shape for a public demo. Pricing, payment verification, acc
 | Low | Checkout said an order confirmation would be emailed, but the store sends no email. | The message now says where to find the order. Fixed 24 Dec 2026. |
 | Low | Moderate advisory in `axios` (used by the Razorpay SDK). | Updated in the lockfile. Fixed 24 Dec 2026. |
 | Low | Footer grey was 4.05:1 on the light footer; checkout and admin had no `h1`. | New `--iron-gray` token (5.7:1); headings added for screen readers. Fixed 24 Dec 2026. |
+| Low | Adding to the bag from two tabs or devices at the same moment could return a 500 or lose one of the adds. | Bag saves are version-checked and retried. Fixed 24 Dec 2026. Tests added. |
 
-Tests: `npm test` in `backend/`, 46/46 pass.
+Tests: `npm test` in `backend/`, 48/48 pass.
 
 ## Checked and fine
 

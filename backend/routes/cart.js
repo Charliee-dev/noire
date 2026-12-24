@@ -1,4 +1,5 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const Cart = require("../models/Cart");
 const Product = require("../models/Product");
 const commerce = require("../config/commerce");
@@ -7,9 +8,34 @@ const { createValidator } = require("../lib/validate");
 const { conflict, notFound } = require("../lib/httpError");
 
 const MAX_LINES = 30;
+const MAX_SAVE_ATTEMPTS = 5;
 
 async function cartFor(user) {
   return (await Cart.findOne({ user: user._id })) || new Cart({ user: user._id, items: [] });
+}
+
+/** True when another request created or changed the same bag first. */
+function isBagRace(err) {
+  return err instanceof mongoose.Error.VersionError || (err?.code === 11000 && Boolean(err.keyPattern?.user));
+}
+
+/**
+ * Applies `change` to the latest bag and saves it. If another tab or device
+ * got there first, the bag is read again and the change re-applied, so no
+ * update is lost. `change` must therefore be safe to run more than once.
+ */
+async function updateCart(user, change) {
+  for (let attempt = 1; ; attempt += 1) {
+    const cart = await cartFor(user);
+    const result = await change(cart);
+    try {
+      await cart.save();
+      return { cart, result };
+    } catch (err) {
+      if (!isBagRace(err)) throw err;
+      if (attempt === MAX_SAVE_ATTEMPTS) throw conflict("Your bag is being updated somewhere else. Please try again.");
+    }
+  }
 }
 
 async function respond(res, cart, status = 200) {
@@ -51,21 +77,21 @@ module.exports = function cartRoutes({ requireAuth }) {
     v.collect();
 
     const available = await loadSelection(productId, colour, size);
-    const cart = await cartFor(req.user);
-    const existing = cart.items.find((i) => sameLine(i, productId, colour, size));
-    const nextQty = (existing?.qty || 0) + qty;
+    const { cart, result: merged } = await updateCart(req.user, (bag) => {
+      const existing = bag.items.find((i) => sameLine(i, productId, colour, size));
+      const nextQty = (existing?.qty || 0) + qty;
 
-    if (nextQty > available) throw conflict(limitMessage(available), { available });
-    if (nextQty > commerce.maxQuantityPerLine) {
-      throw conflict(`You can add up to ${commerce.maxQuantityPerLine} of one item.`);
-    }
-    if (!existing && cart.items.length >= MAX_LINES) throw conflict("Your bag is full.");
+      if (nextQty > available) throw conflict(limitMessage(available), { available });
+      if (nextQty > commerce.maxQuantityPerLine) {
+        throw conflict(`You can add up to ${commerce.maxQuantityPerLine} of one item.`);
+      }
+      if (!existing && bag.items.length >= MAX_LINES) throw conflict("Your bag is full.");
 
-    if (existing) existing.qty = nextQty;
-    else cart.items.push({ product: productId, colour, size, qty });
-
-    await cart.save();
-    await respond(res, cart, existing ? 200 : 201);
+      if (existing) existing.qty = nextQty;
+      else bag.items.push({ product: productId, colour, size, qty });
+      return Boolean(existing);
+    });
+    await respond(res, cart, merged ? 200 : 201);
   });
 
   /** Sets the quantity of a line. Body: { qty } */
@@ -74,25 +100,21 @@ module.exports = function cartRoutes({ requireAuth }) {
     const qty = v.integer(req.body?.qty, "qty", { min: 1, max: commerce.maxQuantityPerLine, label: "Quantity" });
     v.collect();
 
-    const cart = await cartFor(req.user);
-    const item = cart.items.id(req.params.itemId);
-    if (!item) throw notFound("That item is no longer in your bag.");
+    const { cart } = await updateCart(req.user, async (bag) => {
+      const item = bag.items.id(req.params.itemId);
+      if (!item) throw notFound("That item is no longer in your bag.");
 
-    const available = await loadSelection(item.product.toString(), item.colour, item.size);
-    if (qty > available) throw conflict(limitMessage(available), { available });
-
-    item.qty = qty;
-    await cart.save();
+      const available = await loadSelection(item.product.toString(), item.colour, item.size);
+      if (qty > available) throw conflict(limitMessage(available), { available });
+      item.qty = qty;
+    });
     await respond(res, cart);
   });
 
   router.delete("/items/:itemId", async (req, res) => {
-    const cart = await cartFor(req.user);
-    const item = cart.items.id(req.params.itemId);
-    if (item) {
-      item.deleteOne();
-      await cart.save();
-    }
+    const { cart } = await updateCart(req.user, (bag) => {
+      bag.items.id(req.params.itemId)?.deleteOne();
+    });
     await respond(res, cart);
   });
 
@@ -103,8 +125,7 @@ module.exports = function cartRoutes({ requireAuth }) {
    */
   router.post("/merge", async (req, res) => {
     const incoming = Array.isArray(req.body?.items) ? req.body.items.slice(0, MAX_LINES) : [];
-    const cart = await cartFor(req.user);
-
+    const lines = [];
     for (const raw of incoming) {
       const v = createValidator();
       const productId = v.objectId(raw?.productId, "productId");
@@ -113,18 +134,21 @@ module.exports = function cartRoutes({ requireAuth }) {
       const qty = v.integer(raw?.qty, "qty", { min: 1, max: commerce.maxQuantityPerLine });
       try {
         v.collect();
-        const available = await loadSelection(productId, colour, size);
-        const existing = cart.items.find((i) => sameLine(i, productId, colour, size));
-        const target = Math.min((existing?.qty || 0) + qty, available, commerce.maxQuantityPerLine);
-        if (target < 1) continue;
-        if (existing) existing.qty = target;
-        else if (cart.items.length < MAX_LINES) cart.items.push({ product: productId, colour, size, qty: target });
+        lines.push({ productId, colour, size, qty, available: await loadSelection(productId, colour, size) });
       } catch {
         // Skip lines that are malformed or no longer sold.
       }
     }
 
-    await cart.save();
+    const { cart } = await updateCart(req.user, (bag) => {
+      for (const { productId, colour, size, qty, available } of lines) {
+        const existing = bag.items.find((i) => sameLine(i, productId, colour, size));
+        const target = Math.min((existing?.qty || 0) + qty, available, commerce.maxQuantityPerLine);
+        if (target < 1) continue;
+        if (existing) existing.qty = target;
+        else if (bag.items.length < MAX_LINES) bag.items.push({ product: productId, colour, size, qty: target });
+      }
+    });
     await respond(res, cart);
   });
 
