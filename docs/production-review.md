@@ -14,8 +14,11 @@ The store is in good shape for a public demo. Pricing, payment verification, acc
 | Medium | Changing the password did not sign out other devices: tokens stayed valid for 7 days. | `passwordChangedAt` on the user; `requireAuth` refuses tokens issued before it. The change-password response returns a fresh session. Test added. |
 | Low | Sign-in timing showed which emails have accounts (an unknown email skipped the bcrypt check). | Unknown emails are checked against a dummy hash. Test added. |
 | Low | Unpaid checkout attempts were never cleaned up. | A TTL index (`unpaid_order_ttl`) deletes orders with `paid: false` 7 days after creation; paid orders are never touched. Added 22 Dec 2026. Test added. |
+| Low | Checkout said an order confirmation would be emailed, but the store sends no email. | The message now says where to find the order. Fixed 24 Dec 2026. |
+| Low | Moderate advisory in `axios` (used by the Razorpay SDK). | Updated in the lockfile. Fixed 24 Dec 2026. |
+| Low | Footer grey was 4.05:1 on the light footer; checkout and admin had no `h1`. | New `--iron-gray` token (5.7:1); headings added for screen readers. Fixed 24 Dec 2026. |
 
-Tests: `npm test` in `backend/`, 45/45 pass.
+Tests: `npm test` in `backend/`, 46/46 pass.
 
 ## Checked and fine
 

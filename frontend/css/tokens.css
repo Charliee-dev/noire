@@ -2,7 +2,7 @@
  * NOIRE design tokens, v3 (dark). Names mirror the Figma variables
  * (Primitives → Tokens → Spacing & Radius); change values in Figma and here together.
  *
- * System: black canvas, eight neutral greys, one typeface (Inter), a five-step
+ * System: black canvas, nine neutral greys, one typeface (Inter), a five-step
  * type scale, a 4 px spacing grid, flat surfaces (no shadows). Blue is
  * punctuation only: focus rings and active states.
  */
@@ -13,6 +13,7 @@
   --ink-black: #000000;
   --ink-black-2: #404040;
   --surface-raised: #141414;
+  --iron-gray: #5f5f5f;
   --slate-gray: #767676;
   --ash-gray: #a0a0a0;
   --stone-gray: #e0e0e0;
@@ -31,7 +32,7 @@
   --text-primary: var(--fog-gray);
   --text-secondary: var(--ash-gray);
   --text-inverse: var(--ink-black);
-  --text-inverse-secondary: var(--slate-gray);
+  --text-inverse-secondary: var(--iron-gray);
   --border-default: var(--ink-black-2);
   --border-hover: var(--slate-gray);
   --border-strong: var(--fog-gray);

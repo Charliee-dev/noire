@@ -79,7 +79,7 @@ function renderDetails() {
     <form class="checkout__form" novalidate data-details>
       <div class="form-error" tabindex="-1" hidden data-form-error></div>
       <section class="checkout__section">
-        <header><h2 class="h3">Contact</h2><p class="body-s muted">Signed in as ${esc(user.email)}. We send your order confirmation here.</p></header>
+        <header><h2 class="h3">Contact</h2><p class="body-s muted">Signed in as ${esc(user.email)}. After you pay, your order appears in your account under Orders.</p></header>
         ${field("address.phone", "Phone", a.phone, { type: "tel", autocomplete: "tel", help: "For delivery updates only.", attrs: 'inputmode="tel" required' })}
       </section>
       <section class="checkout__section">
