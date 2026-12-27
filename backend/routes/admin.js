@@ -29,10 +29,28 @@ function readProduct(body, { partial }) {
   if (has("details")) out.details = Array.isArray(body.details) ? body.details.filter((d) => typeof d === "string").slice(0, 12) : [];
   if (!partial || has("colours")) out.colours = body?.colours;
   if (!partial || has("sizes")) out.sizes = body?.sizes;
-  if (has("inventory")) out.inventory = body.inventory;
+  if (!partial && has("inventory")) out.inventory = body.inventory;
 
   v.collect();
   return out;
+}
+
+/**
+ * Stock edits arrive as [{ colour, size, from, to }], where `from` is the
+ * number the admin was looking at. Saving a whole stock table instead would
+ * undo any sale made while the page was open.
+ */
+function readStockChanges(body) {
+  if (body?.inventory !== undefined) throw badRequest("This page is out of date. Reload it and try again.");
+  const changes = body?.stock ?? [];
+  const isCount = (n) => Number.isInteger(n) && n >= 0 && n <= 100000;
+  const valid =
+    Array.isArray(changes) &&
+    changes.length <= 200 &&
+    changes.every((c) => typeof c?.colour === "string" && typeof c.size === "string" && isCount(c.from) && isCount(c.to)) &&
+    new Set(changes.map((c) => JSON.stringify([c.colour, c.size]))).size === changes.length;
+  if (!valid) throw badRequest("Stock changes are invalid.");
+  return changes.map(({ colour, size, from, to }) => ({ colour, size, from, to }));
 }
 
 module.exports = function adminRoutes({ requireAuth, requireAdmin }) {
@@ -58,17 +76,34 @@ module.exports = function adminRoutes({ requireAuth, requireAdmin }) {
 
   router.patch("/products/:id", async (req, res) => {
     const data = readProduct(req.body, { partial: true });
+    const stock = readStockChanges(req.body);
     const product = await Product.findById(req.params.id);
     if (!product) throw notFound("Product not found.");
+    if (stock.some((c) => !product.inventory.some((r) => r.colour === c.colour && r.size === c.size))) {
+      throw badRequest("Stock changes are invalid.");
+    }
     product.set(data);
+    let saved;
     try {
-      await product.save();
+      await product.validate();
+      // One atomic update: it only applies if every edited number is still what the admin saw.
+      const filter = { _id: product._id };
+      if (stock.length) {
+        filter.$and = stock.map(({ colour, size, from }) => ({ inventory: { $elemMatch: { colour, size, qty: from } } }));
+      }
+      const changes = { ...data };
+      stock.forEach((c, i) => (changes[`inventory.$[row${i}].qty`] = c.to));
+      saved = await Product.findOneAndUpdate(filter, { $set: changes }, {
+        arrayFilters: stock.map((c, i) => ({ [`row${i}.colour`]: c.colour, [`row${i}.size`]: c.size })),
+        returnDocument: "after",
+      });
     } catch (err) {
       if (err?.code === 11000) throw conflict("A product with this slug already exists.");
       if (err?.name === "ValidationError") throw badRequest("Product data is invalid.", mapValidation(err));
       throw err;
     }
-    res.json({ success: true, data: product });
+    if (!saved) throw conflict("Stock changed while this page was open, so nothing was saved. Check the latest numbers and try again.");
+    res.json({ success: true, data: saved });
   });
 
   /** Archives rather than deletes, so past orders and saved lists keep working. */

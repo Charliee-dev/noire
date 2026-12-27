@@ -41,6 +41,50 @@ describe("admin", () => {
       .send({ name: "Dup", slug: "linen-tee", category: "shirts", price: 1, colours: res.body.data.colours, sizes: ["M"] }).expect(409);
   });
 
+  const save = (id, body, status = 200) =>
+    h.api().patch(`/api/admin/products/${id}`).set("Authorization", admin.auth).send(body).expect(status);
+
+  it("keeps a sale made while the product page was open", async () => {
+    const camp = await product("linen-camp-collar-shirt");
+    const seen = camp.stockFor("chalk", "M");
+    const sell = () => camp.updateOne({ $inc: { "inventory.$[r].qty": -1 } }, { arrayFilters: [{ "r.colour": "chalk", "r.size": "M" }] });
+    await sell();
+
+    // Changing only the price leaves stock alone.
+    await save(camp.id, { price: 4100 });
+    let now = await product("linen-camp-collar-shirt");
+    assert.equal(now.price, 4100);
+    assert.equal(now.stockFor("chalk", "M"), seen - 1);
+
+    // Editing a number that has since changed saves nothing at all.
+    await save(camp.id, { price: 1, stock: [{ colour: "chalk", size: "M", from: seen, to: 50 }] }, 409);
+    now = await product("linen-camp-collar-shirt");
+    assert.equal(now.price, 4100);
+    assert.equal(now.stockFor("chalk", "M"), seen - 1);
+  });
+
+  it("saves several stock edits together and leaves other sizes alone", async () => {
+    const camp = await product("linen-camp-collar-shirt");
+    const [m, l] = [camp.stockFor("chalk", "M"), camp.stockFor("bone", "L")];
+    const res = await save(camp.id, { stock: [{ colour: "chalk", size: "M", from: m, to: 9 }, { colour: "bone", size: "L", from: l, to: 0 }] });
+    assert.equal(res.body.data.stock, camp.stock - m - l + 9);
+    const now = await product("linen-camp-collar-shirt");
+    assert.equal(now.stockFor("chalk", "M"), 9);
+    assert.equal(now.stockFor("bone", "L"), 0);
+    assert.equal(now.stockFor("chalk", "L"), camp.stockFor("chalk", "L"));
+  });
+
+  it("rejects invalid stock edits and pages loaded before this rule", async () => {
+    const camp = await product("linen-camp-collar-shirt");
+    const row = { colour: "chalk", size: "M", from: camp.stockFor("chalk", "M"), to: 5 };
+    for (const stock of ["x", [{ ...row, to: -1 }], [{ ...row, colour: "plaid" }], [row, row], [{ ...row, from: { $gte: 0 } }]]) {
+      await save(camp.id, { stock }, 400);
+    }
+    const old = await save(camp.id, { inventory: [] }, 400);
+    assert.match(old.body.message, /Reload/);
+    assert.equal((await product("linen-camp-collar-shirt")).stock, camp.stock);
+  });
+
   it("archives instead of deleting", async () => {
     const dyed = await product("garment-dyed-linen-shirt");
     await h.api().delete(`/api/admin/products/${dyed.id}`).set("Authorization", admin.auth).expect(200);

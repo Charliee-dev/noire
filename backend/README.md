@@ -6,7 +6,7 @@ Express 5 + MongoDB (Mongoose) + Razorpay. Deployed on Render.
 npm install
 cp .env.example .env   # fill in real values
 npm run dev            # http://localhost:5001
-npm test               # 43 tests against an in-memory MongoDB; Razorpay is stubbed
+npm test               # tests against an in-memory MongoDB; Razorpay is stubbed
 ```
 
 ## Design rules

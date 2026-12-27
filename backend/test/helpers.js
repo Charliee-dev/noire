@@ -62,7 +62,7 @@ async function startHarness({ rateLimits } = {}) {
   const app = createApp({
     env,
     razorpay,
-    rateLimits: rateLimits || { auth: { limit: 10_000 }, contact: { limit: 10_000 } },
+    rateLimits: rateLimits || { auth: { limit: 10_000 }, contact: { limit: 10_000 }, payment: { limit: 10_000 } },
   });
 
   return {

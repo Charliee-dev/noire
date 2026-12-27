@@ -8,17 +8,10 @@ import { getProducts, CATEGORIES, categoryName } from "../catalogue.js";
 import { productCard, skeletonCards, stateBlock } from "../components.js";
 import { $, $$, openDialog, params } from "../ui.js";
 import { esc, plural } from "../format.js";
+import { FAMILY_NAMES, inFamily } from "../colour-families.js";
 
 initLayout();
 
-/** Colour families group colourways so the filter stays short. */
-const FAMILIES = {
-  Neutrals: ["sand", "black", "white", "stone", "ecru", "charcoal", "ivory-navy"],
-  Blues: ["pale-blue", "navy", "ivory-navy"],
-  Greens: ["olive"],
-  Browns: ["tobacco"],
-  Reds: ["oxblood-ivory"],
-};
 const PRICE_BANDS = [
   { id: "under-3500", label: "Under ₹3,500", test: (p) => p.price < 3500 },
   { id: "3500-4500", label: "₹3,500 – ₹4,500", test: (p) => p.price >= 3500 && p.price <= 4500 },
@@ -57,7 +50,7 @@ $("[data-tabs]").innerHTML = [{ slug: null, name: "All" }, ...CATEGORIES]
   .join("");
 
 // ---- Filtering ----
-const matchesColour = (p) => !state.colours.size || p.colours.some((c) => [...state.colours].some((f) => FAMILIES[f].includes(c.slug)));
+const matchesColour = (p) => !state.colours.size || [...state.colours].some((f) => inFamily(p, f));
 const matchesPrice = (p) => !state.prices.size || PRICE_BANDS.some((b) => state.prices.has(b.id) && b.test(p));
 const visible = (list = products) => list.filter((p) => matchesColour(p) && matchesPrice(p));
 
@@ -83,7 +76,7 @@ function render() {
 
 function renderFilterGroups() {
   const groups = [
-    ["Colour", "colour", Object.keys(FAMILIES).map((f) => ({ id: f, label: f, n: products.filter((p) => p.colours.some((c) => FAMILIES[f].includes(c.slug))).length }))],
+    ["Colour", "colour", FAMILY_NAMES.map((f) => ({ id: f, label: f, n: products.filter((p) => inFamily(p, f)).length }))],
     ["Price", "price", PRICE_BANDS.map((b) => ({ id: b.id, label: b.label, n: products.filter(b.test).length }))],
   ];
   $("[data-filter-groups]").innerHTML = groups
@@ -110,7 +103,7 @@ function readForm() {
 function updateApplyLabel() {
   const draft = readForm();
   const n = products.filter((p) => {
-    const colourOk = !draft.colours.size || p.colours.some((c) => [...draft.colours].some((f) => FAMILIES[f].includes(c.slug)));
+    const colourOk = !draft.colours.size || [...draft.colours].some((f) => inFamily(p, f));
     const priceOk = !draft.prices.size || PRICE_BANDS.some((b) => draft.prices.has(b.id) && b.test(p));
     return colourOk && priceOk;
   }).length;

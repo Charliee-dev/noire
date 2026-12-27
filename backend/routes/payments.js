@@ -2,7 +2,7 @@ const express = require("express");
 const { createValidator } = require("../lib/validate");
 const { createPendingOrder, confirmPayment } = require("../services/checkout");
 
-module.exports = function paymentRoutes({ env, requireAuth, razorpay }) {
+module.exports = function paymentRoutes({ env, requireAuth, razorpay, limiters }) {
   const router = express.Router();
   router.use(requireAuth);
 
@@ -10,7 +10,7 @@ module.exports = function paymentRoutes({ env, requireAuth, razorpay }) {
    * Body: { address, saveAddress? }
    * Returns everything the browser needs to open Razorpay Checkout.
    */
-  router.post("/create-order", async (req, res) => {
+  router.post("/create-order", limiters.payment, async (req, res) => {
     const v = createValidator();
     const address = v.address(req.body?.address);
     v.collect();

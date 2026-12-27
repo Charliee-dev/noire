@@ -32,6 +32,8 @@ const orderSchema = new mongoose.Schema(
     shippingAddress: { type: addressSchema, required: true },
     status: { type: String, enum: STATUSES, default: "Placed" },
     statusHistory: [{ _id: false, status: { type: String, enum: STATUSES }, at: { type: Date, default: Date.now } }],
+    // Identifies what is being bought, so a second tab reuses the same unpaid order.
+    bagKey: String,
     paid: { type: Boolean, default: false, index: true },
     paidAt: Date,
     payment: {
@@ -50,6 +52,7 @@ const orderSchema = new mongoose.Schema(
         ret.id = ret._id.toString();
         delete ret._id;
         delete ret.__v;
+        delete ret.bagKey;
         return ret;
       },
     },
@@ -77,6 +80,12 @@ const UNPAID_ORDER_TTL_SECONDS = 7 * 24 * 60 * 60;
 orderSchema.index(
   { createdAt: 1 },
   { name: "unpaid_order_ttl", expireAfterSeconds: UNPAID_ORDER_TTL_SECONDS, partialFilterExpression: { paid: false } }
+);
+
+/** At most one open payment per customer for the same bag. */
+orderSchema.index(
+  { user: 1, bagKey: 1 },
+  { name: "one_open_payment_per_bag", unique: true, partialFilterExpression: { paid: false, bagKey: { $exists: true } } }
 );
 
 module.exports = mongoose.model("Order", orderSchema);
