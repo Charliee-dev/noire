@@ -1,8 +1,9 @@
 /**
  * Checkout in two steps, matching Razorpay's standard flow:
  *
- * 1. createPendingOrder: price the bag on the server, save an unpaid
- *    order and create a Razorpay order for exactly that amount.
+ * 1. createPendingOrder: price the bag on the server, then create a
+ *    Razorpay order for exactly that amount and save it as unpaid. The
+ *    same bag in another tab reuses that order.
  * 2. confirmPayment: verify Razorpay's signature, mark the order paid
  *    exactly once (safe to retry), take the stock and empty those lines
  *    from the bag.
@@ -13,6 +14,32 @@ const Order = require("../models/Order");
 const { priceItems } = require("./pricing");
 const { decrementStock } = require("./inventory");
 const { badRequest, conflict, notFound, badGateway } = require("../lib/httpError");
+
+/** Unpaid orders are deleted after 7 days, so only recent ones are reused. */
+const REUSE_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** The same items at the same prices always give the same key. */
+function bagKeyFor(priced) {
+  const lines = priced.lines.map((l) => [String(l.productId), l.colour, l.size, l.qty, l.unitPrice].join("|")).sort();
+  return crypto.createHash("sha256").update(JSON.stringify([lines, priced.total, priced.currency])).digest("hex");
+}
+
+/**
+ * Two tabs checking out the same bag share one Razorpay order, and Razorpay
+ * accepts only one successful payment per order, so nobody pays twice.
+ */
+function reuseOpenOrder({ user, bagKey, address }) {
+  return Order.findOneAndUpdate(
+    { user: user._id, bagKey, paid: false },
+    { $set: { shippingAddress: address } },
+    { returnDocument: "after" }
+  );
+}
+
+const withRazorpayOrder = (order) => ({
+  order,
+  razorpayOrder: { id: order.payment.orderId, amount: order.total * 100, currency: order.currency },
+});
 
 async function createPendingOrder({ user, address, razorpay }) {
   const cart = await Cart.findOne({ user: user._id });
@@ -25,9 +52,18 @@ async function createPendingOrder({ user, address, razorpay }) {
     });
   }
 
-  const order = await Order.create({
+  const bagKey = bagKeyFor(priced);
+  await Order.updateMany(
+    { user: user._id, bagKey, paid: false, createdAt: { $lte: new Date(Date.now() - REUSE_WINDOW_MS) } },
+    { $unset: { bagKey: 1 } }
+  );
+  const open = await reuseOpenOrder({ user, bagKey, address });
+  if (open) return withRazorpayOrder(open);
+
+  const order = new Order({
     user: user._id,
     email: user.email,
+    bagKey,
     items: priced.lines.map((l) => ({
       product: l.productId,
       slug: l.slug,
@@ -58,18 +94,25 @@ async function createPendingOrder({ user, address, razorpay }) {
       notes: { orderId: order.id },
     });
   } catch (err) {
-    await order.deleteOne();
     console.error("Razorpay order creation failed:", err?.error?.description || err?.message);
     throw badGateway("The payment service is unavailable right now. Please try again in a moment.");
   }
 
   if (razorpayOrder.amount !== amount) {
-    await order.deleteOne();
     throw badGateway("The payment amount could not be confirmed. Please try again.");
   }
 
+  // Saved only once Razorpay has accepted it, so every open order can be paid.
   order.payment.orderId = razorpayOrder.id;
-  await order.save();
+  try {
+    await order.save();
+  } catch (err) {
+    if (err?.code !== 11000) throw err;
+    // Another tab got there at the same moment: use its order and drop ours.
+    const winner = await reuseOpenOrder({ user, bagKey, address });
+    if (!winner) throw conflict("Your bag was just paid for. Check your orders before paying again.");
+    return withRazorpayOrder(winner);
+  }
 
   return { order, razorpayOrder };
 }
