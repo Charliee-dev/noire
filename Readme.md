@@ -42,7 +42,7 @@ python -m http.server 5500 --bind 127.0.0.1 --directory frontend
 Open http://127.0.0.1:5500. The dev server prints two local-only accounts (a customer and an admin). To take a test payment locally, put your Razorpay **test** keys in `backend/.env`.
 
 ```bash
-cd backend && npm test      # 43 API tests: pricing, checkout, payments, stock, auth, admin
+cd backend && npm test      # API tests: pricing, checkout, payments, stock, auth, admin
 ```
 
 ## Credits
