@@ -113,14 +113,30 @@ async function loadProducts() {
       </tbody></table></div>`;
 }
 
+/** Only what was edited is sent, so saving a price can’t undo a sale made since the page loaded. */
+function productChanges(row, product) {
+  const body = {};
+  const price = Number($("[data-price]", row).value);
+  const active = $("[data-active]", row).checked;
+  const isNewArrival = $("[data-new]", row).checked;
+  if (price !== product.price) body.price = price;
+  if (active !== product.active) body.active = active;
+  if (isNewArrival !== product.isNewArrival) body.isNewArrival = isNewArrival;
+
+  const stock = $$(".stock-grid input", row)
+    .map((i) => ({ colour: i.dataset.colour, size: i.dataset.size, from: Number(i.defaultValue), to: Math.max(0, Math.floor(Number(i.value) || 0)) }))
+    .filter((c) => c.from !== c.to);
+  if (stock.length) body.stock = stock;
+  return body;
+}
+
 async function saveProduct(row, button) {
   const id = row.dataset.product;
-  const body = {
-    price: Number($("[data-price]", row).value),
-    active: $("[data-active]", row).checked,
-    isNewArrival: $("[data-new]", row).checked,
-    inventory: $$(".stock-grid input", row).map((i) => ({ colour: i.dataset.colour, size: i.dataset.size, qty: Math.max(0, Math.floor(Number(i.value) || 0)) })),
-  };
+  const body = productChanges(row, products.find((p) => p.id === id));
+  if (!Object.keys(body).length) {
+    toast("No changes to save");
+    return;
+  }
   setBusy(button, true, "Saving…");
   try {
     await api(`/api/admin/products/${id}`, { method: "PATCH", body });
@@ -128,6 +144,7 @@ async function saveProduct(row, button) {
     await loadProducts();
   } catch (err) {
     toast(err.message, { tone: "error" });
+    if (err.status === 409) await loadProducts().catch(() => {});
     setBusy(button, false);
   }
 }
