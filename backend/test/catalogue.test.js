@@ -1,6 +1,9 @@
 const { describe, it, before, after } = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const { startHarness, product } = require("./helpers");
+const catalogue = require("../data/catalogue");
 
 describe("catalogue", () => {
   let h;
@@ -17,6 +20,16 @@ describe("catalogue", () => {
     assert.equal(list[0].slug, "linen-camp-collar-shirt");
     assert.equal(list.reduce((n, p) => n + p.colours.length, 0), 12);
     assert.ok(list.every((p) => p.image && Number.isInteger(p.price) && p.stock > 0));
+  });
+
+  it("gives every colour a family in the shop filter", async () => {
+    const source = fs.readFileSync(path.join(__dirname, "../../frontend/js/colour-families.js"), "utf8");
+    const { familyOf, inFamily } = await import(`data:text/javascript,${encodeURIComponent(source)}`);
+    const missing = catalogue.flatMap((p) => p.colours).filter((c) => familyOf(c.slug) === "Other").map((c) => c.slug);
+    assert.deepEqual(missing, []);
+    const count = (family) => catalogue.filter((p) => inFamily(p, family)).length;
+    assert.deepEqual([count("Neutrals"), count("Greens"), count("Browns")], [5, 2, 2]);
+    assert.equal(familyOf("a-new-colour"), "Other");
   });
 
   it("filters by category", async () => {
